@@ -1,238 +1,515 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soroush Bot Studio</title>
+<title>☆ | Challenge World</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--line:#283653;--text:#edf3ff;--muted:#8e9bb5;--blue:#5488ff;--cyan:#39d6d0;--green:#38d996}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
+
+:root{
+ --bg:#050814;
+ --panel:#101a30;
+ --panel2:#172542;
+ --line:#263c62;
+ --blue:#16aaff;
+ --purple:#a855f7;
+ --text:#f2f6ff;
+ --muted:#91a5c5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
-.sidebar{background:#0e1628;border-left:1px solid var(--line);padding:22px 15px}
-.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;margin-bottom:35px}
-.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#477cff,#39d6d0);display:grid;place-items:center;font-size:22px}
-.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}
-.navtitle{font-size:11px;color:#687895;margin:22px 10px 9px}
-.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;color:#aab7ce;margin:4px 0;cursor:pointer;font-size:13px}
-.nav:hover,.nav.active{background:#1d2c49;color:white}
-.nav.active{border-right:3px solid var(--cyan)}
-.sidebar-bottom{margin-top:45px;padding:14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:11px;line-height:2}
-.main{min-width:0;padding:25px 30px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-.top h1{font-size:22px;margin:0}
-.top p{color:var(--muted);font-size:12px;margin:5px 0}
-.status{font-size:11px;color:var(--green);background:#14372f;padding:8px 12px;border-radius:30px}
-.welcome{background:linear-gradient(115deg,#1b3970,#182b4d 55%,#123c49);border:1px solid #31517d;border-radius:20px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
-.welcome h2{font-size:20px;margin:0 0 8px}
-.welcome p{font-size:12px;color:#c4d6ef;margin:0}
-.welcome .bigicon{font-size:55px}
-.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:700;font-size:12px}
-.btn:hover{filter:brightness(1.12)}
-.btn.secondary{background:#253653;border:1px solid #3b4c6b}
-.btn.green{background:#168e6a}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:22px}
-.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+#rain{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:0;opacity:.5
+}
+#app{position:relative;z-index:1;min-height:100vh}
+.hidden{display:none!important}
+header{
+ padding:17px 22px;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+ border-bottom:1px solid var(--line);
+ background:#080d1bdc;backdrop-filter:blur(15px);
+ position:sticky;top:0;z-index:5;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;font-size:26px;
+ background:linear-gradient(135deg,var(--blue),var(--purple));
+ box-shadow:0 0 25px #168cff66;
+}
+.brand small{display:block;color:var(--muted);font-size:10px}
+.status{color:#5ce6b2;font-size:11px}
+main{max-width:1100px;margin:auto;padding:25px 16px}
+.card{
+ background:linear-gradient(145deg,#111c33ee,#0b1428ee);
+ border:1px solid var(--line);border-radius:18px;
+ padding:19px;margin-bottom:16px;
+ box-shadow:0 12px 35px #0003;
+}
+.hero{
+ text-align:center;padding:35px 18px;
+ background:radial-gradient(ellipse at top,var(--panel2),transparent 75%);
+ border:1px solid var(--line);border-radius:22px;
+ margin-bottom:18px;
+}
+.hero .star{
+ font-size:65px;color:var(--blue);
+ text-shadow:0 0 30px var(--blue);
+}
+h1,h2,h3,p{margin-top:0}
+.hero h1{font-size:30px;margin-bottom:8px}
+.hero p,.muted{color:var(--muted);font-size:13px;line-height:2}
+.btn{
+ border:0;border-radius:11px;padding:11px 17px;
+ color:white;background:linear-gradient(110deg,var(--blue),var(--purple));
+ font-weight:700;font-size:12px;
+ box-shadow:0 0 18px #168cff33;
+}
+.btn.secondary{background:#263754;box-shadow:none}
+.btn.danger{background:#92364d;box-shadow:none}
+.btn.green{background:#087e68;box-shadow:none}
+.btn:active{transform:scale(.97)}
+input,textarea,select{
+ width:100%;background:#080f20;color:white;
+ border:1px solid var(--line);border-radius:10px;
+ padding:12px;margin:6px 0 13px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+label{font-size:12px;color:#b9c9e2}
+textarea{min-height:75px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:13px;
+}
+.stat{text-align:center}
+.stat strong{display:block;font-size:27px;color:var(--blue)}
 .stat span{font-size:11px;color:var(--muted)}
-.stat strong{display:block;font-size:24px;margin-top:8px}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:17px}
-.card h3{font-size:15px;margin:0 0 6px}
-.sub{font-size:11px;color:var(--muted);margin:0 0 17px}
-.field{margin:13px 0}
-.field label{display:block;font-size:11px;color:#aebbd1;margin-bottom:7px}
-.field input,.field textarea,.field select{width:100%;background:#0d1628;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;outline:none;font-size:12px}
-.field textarea{min-height:75px;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:var(--blue)}
-.row{display:flex;gap:9px;align-items:center}
-.row>*{flex:1;min-width:0}
-.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
-.block{background:#1b2943;border:1px solid #30415f;border-radius:11px;padding:13px;text-align:right;color:white;font-size:12px}
-.block span{display:block;font-size:19px;margin-bottom:5px}
-.block:hover{border-color:var(--cyan);background:#203653}
-.items{display:grid;gap:9px;margin-top:15px}
-.item{background:#0e182b;border:1px solid var(--line);padding:12px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
-.item button{border:0;background:#422b3a;color:#ff9ba9;border-radius:7px;padding:6px 9px}
-.phonewrap{display:flex;justify-content:center;padding:8px 0}
-.phone{width:100%;max-width:285px;background:#e9eff8;border:7px solid #27334b;border-radius:30px;overflow:hidden;color:#17243a;min-height:420px}
-.phonehead{background:#fff;padding:14px;display:flex;gap:9px;align-items:center;border-bottom:1px solid #dce3ee}
-.avatar{width:36px;height:36px;border-radius:50%;background:#4b83ed;color:white;display:grid;place-items:center}
-.phonehead strong{font-size:12px}
-.phonehead small{display:block;color:#8793a7;font-size:9px}
-.chat{padding:14px;min-height:310px;background:#e8eef7}
-.bubble{background:white;padding:11px;border-radius:12px 12px 12px 3px;font-size:11px;line-height:1.9;margin-bottom:10px;max-width:95%;box-shadow:0 2px 5px #0000000b}
-.previewbuttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.previewbuttons button{border:0;background:#dce8ff;color:#2555a8;padding:8px 4px;border-radius:8px;font-size:10px}
-.empty{color:var(--muted);font-size:11px;text-align:center;padding:18px}
-.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.hidden{display:none}
-@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-left:0;border-bottom:1px solid var(--line);padding:12px}.brand{margin:0 0 10px}.navtitle,.sidebar-bottom{display:none}.navs{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;padding:9px}.main{padding:18px 13px}.layout{grid-template-columns:1fr}.top h1{font-size:18px}}
-@media(max-width:420px){.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.welcome{padding:17px}.welcome .bigicon{font-size:38px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tab{
+ background:#172542;color:#d9e7ff;border:1px solid var(--line);
+ padding:9px 13px;border-radius:10px;font-size:12px;
+}
+.tab.active{background:var(--blue);color:#00101e}
+.challenge{
+ border:1px solid var(--line);border-radius:15px;
+ padding:16px;background:#0b1529;margin:12px 0;
+}
+.challenge h3{margin-bottom:7px}
+.tag{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#18385b;color:#72caff;font-size:10px;margin-bottom:10px;
+}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row>*{flex:1}
+.listitem{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:12px;border-bottom:1px solid var(--line);
+ font-size:12px;
+}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+#login{
+ max-width:430px;margin:12vh auto;padding:24px;
+ text-align:center;
+}
+#login .logo{margin:auto;width:70px;height:70px;font-size:40px}
+.event{
+ border:1px solid var(--purple);
+ box-shadow:0 0 25px #9333ea55;
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{box-shadow:0 0 35px #9333ea99}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:500px){
+ header{padding:12px}
+ main{padding:15px 11px}
+ .hero h1{font-size:24px}
+ .card{padding:14px}
+}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand"><div class="logo">✦</div><div> SOROUSH STUDIO<small>ربات‌ساز حرفه‌ای</small></div></div>
- <div class="navtitle">منوی اصلی</div>
- <div class="navs">
-  <div class="nav active" data-page="builder">⚡ سازنده ربات</div>
-  <div class="nav" data-page="commands">▤ مدیریت پیام‌ها</div>
-  <div class="nav" data-page="projects">▣ پروژه‌های من</div>
-  <div class="nav" data-page="settings">⚙ تنظیمات</div>
- </div>
- <div class="sidebar-bottom">✦ فضای ساخت ربات سروش پلاس<br>پروژه‌ها در حافظه همین دستگاه ذخیره می‌شوند.</div>
-</aside>
+<canvas id="rain"></canvas>
+<div id="app">
 
-<main class="main">
- <div class="top">
-  <div><h1 id="pageTitle">سازنده ربات</h1><p>ربات خودت را ساده و سریع طراحی کن.</p></div>
-  <div class="status">● محیط طراحی فعال</div>
+<header>
+ <div class="brand">
+  <div class="logo">☆</div>
+  <div>☆ CHALLENGE WORLD<small>دنیای رقابت و چالش</small></div>
  </div>
+ <div class="status" id="headerStatus">● آماده ورود</div>
+</header>
 
- <section class="welcome">
-  <div><h2>به استودیوی ساخت ربات خوش آمدی!</h2><p>بدون کدنویسی، منو و پاسخ‌های رباتت را طراحی کن.</p></div>
-  <div class="bigicon">🤖</div>
+<section id="login" class="card">
+ <div class="logo">☆</div>
+ <h2 style="margin-top:18px">به دنیای ☆ خوش آمدی</h2>
+ <p class="muted">نام خودت را وارد کن و وارد دنیای چالش‌ها شو.</p>
+ <input id="username" placeholder="نام کاربری..." maxlength="24">
+ <button class="btn" style="width:100%" onclick="login()">ورود به سایت ⚡</button>
+ <p class="muted" style="font-size:10px;margin-top:15px">
+ ورود مدیر با نام mari_1
+ </p>
+</section>
+
+<main id="site" class="hidden">
+ <section class="hero" id="hero">
+  <div class="star">☆</div>
+  <h1 id="heroTitle">به دنیای چالش خوش آمدی</h1>
+  <p id="heroText">آماده‌ای مهارتت رو ثابت کنی؟</p>
+  <div id="eventBanner" class="hidden">
+   <h2 style="color:#d7a5ff">⚡ EVENT MODE فعال است ⚡</h2>
+   <p>مسابقه ویژه شروع شده!</p>
+  </div>
  </section>
 
- <div class="stats">
-  <div class="stat"><span>پروژه‌های ذخیره‌شده</span><strong id="projectCount">۰</strong></div>
-  <div class="stat"><span>دکمه‌های ساخته‌شده</span><strong id="buttonCount">۰</strong></div>
-  <div class="stat"><span>پیام‌های تنظیم‌شده</span><strong id="messageCount">۰</strong></div>
+ <div class="grid">
+  <div class="card stat"><strong id="challengeCount">۰</strong><span>چالش فعال</span></div>
+  <div class="card stat"><strong id="userCount">۰</strong><span>کاربران ثبت‌شده</span></div>
+  <div class="card stat"><strong id="myPoints">۰</strong><span>امتیاز من</span></div>
  </div>
 
- <section id="builderPage">
- <div class="layout">
-  <div class="card">
-   <h3>⚡ طراحی ربات</h3><p class="sub">مشخصات و رفتار اولیه رباتت را تنظیم کن.</p>
-   <div class="field"><label>نام ربات</label><input id="botName" placeholder="مثلاً ربات فروشگاهی من"></div>
-   <div class="field"><label>متن خوش‌آمدگویی</label><textarea id="welcomeText" placeholder="سلام! به ربات ما خوش آمدی..."></textarea></div>
-   <div class="divider"></div>
-   <h3>افزودن دکمه به منو</h3><p class="sub">هر دکمه یک عنوان و پاسخ دارد.</p>
-   <div class="row">
-    <div class="field"><label>عنوان دکمه</label><input id="buttonName" placeholder="مثلاً درباره ما"></div>
-    <div class="field"><label>متن پاسخ</label><input id="buttonReply" placeholder="متن پاسخ ربات"></div>
-   </div>
-   <button class="btn" onclick="addButton()">＋ افزودن دکمه</button>
-   <div class="items" id="buttonList"><div class="empty">هنوز دکمه‌ای اضافه نکردی.</div></div>
-   <div class="footer-actions">
-    <button class="btn green" onclick="saveProject()">ذخیره پروژه</button>
-    <button class="btn secondary" onclick="exportProject()">دریافت خروجی JSON</button>
+ <div class="row" style="margin-bottom:15px">
+  <h2 id="welcomeUser" style="font-size:17px">سلام!</h2>
+  <button class="btn secondary" onclick="logout()" style="flex:0 0 auto">خروج</button>
+ </div>
+
+ <section id="userView">
+  <div class="tabs">
+   <button class="tab active" onclick="showUserTab('challenges',this)">⚡ چالش‌ها</button>
+   <button class="tab" onclick="showUserTab('ranking',this)">🏆 رتبه‌بندی</button>
+   <button class="tab" onclick="showUserTab('profile',this)">👤 پروفایل</button>
+  </div>
+
+  <div id="challengesTab">
+   <div class="card">
+    <h3>چالش‌های فعال</h3>
+    <p class="muted">هرچه زودتر پاسخ صحیح بدهی، امتیاز بیشتری می‌گیری.</p>
+    <div id="challengeList"></div>
    </div>
   </div>
 
-  <div class="card">
-   <h3>پیش‌نمایش زنده</h3><p class="sub">نمای تقریبی ربات در پیام‌رسان</p>
-   <div class="phonewrap">
-    <div class="phone">
-     <div class="phonehead"><div class="avatar">🤖</div><div><strong id="previewName">ربات من</strong><small>ربات آزمایشی</small></div></div>
-     <div class="chat">
-      <div class="bubble" id="previewWelcome">سلام! به ربات ما خوش آمدی 👋</div>
-      <div class="previewbuttons" id="previewButtons"></div>
-     </div>
-    </div>
-   </div>
-   <p class="sub">برای دیدن پاسخ هر دکمه، روی آن در پیش‌نمایش بزن.</p>
+  <div id="rankingTab" class="hidden card">
+   <h3>🏆 جدول قهرمانان</h3>
+   <div id="rankingList"></div>
   </div>
- </div>
+
+  <div id="profileTab" class="hidden card">
+   <h3>پروفایل من</h3>
+   <p id="profileName"></p>
+   <p id="profilePoints"></p>
+   <p id="profileWins"></p>
+  </div>
  </section>
 
- <section id="commandsPage" class="card hidden">
-  <h3>مدیریت پیام‌ها</h3><p class="sub">پیام‌های ساخته‌شده در پروژه فعلی</p>
-  <div id="commandList" class="items"></div>
- </section>
+ <section id="adminView" class="hidden">
+  <div class="card" style="border-color:var(--purple)">
+   <h2>👑 مرکز فرماندهی مدیر</h2>
+   <p class="muted">پنل مدیریت اختصاصی ☆</p>
+   <div class="tabs">
+    <button class="tab active" onclick="showAdminTab('create',this)">ساخت چالش</button>
+    <button class="tab" onclick="showAdminTab('members',this)">کاربران</button>
+    <button class="tab" onclick="showAdminTab('control',this)">کنترل سایت</button>
+   </div>
+  </div>
 
- <section id="projectsPage" class="card hidden">
-  <h3>پروژه‌های من</h3><p class="sub">پروژه‌های ذخیره‌شده روی این دستگاه</p>
-  <div id="savedProjects" class="items"></div>
- </section>
+  <div id="createTab" class="card">
+   <h3>＋ انتشار چالش جدید</h3>
+   <label>عنوان چالش</label>
+   <input id="newTitle" placeholder="مثلاً چالش اطلاعات عمومی">
+   <label>دسته‌بندی</label>
+   <select id="newCategory">
+    <option>اطلاعات عمومی</option>
+    <option>معما و هوش</option>
+    <option>رمزگشایی</option>
+    <option>انتخاب غیرممکن</option>
+    <option>حدس تصویر</option>
+    <option>سرعت عمل</option>
+    <option>درست یا غلط</option>
+    <option>ریاضی</option>
+    <option>حدس کلمه</option>
+    <option>چیستان</option>
+    <option>چالش حافظه</option>
+    <option>دانستنی‌های عجیب</option>
+    <option>خلاقیت</option>
+    <option>دانش سینما و بازی</option>
+   </select>
+   <label>صورت سؤال</label>
+   <textarea id="newQuestion" placeholder="سؤال را بنویس..."></textarea>
+   <label>پاسخ صحیح</label>
+   <input id="newAnswer" placeholder="جواب صحیح">
+   <label>امتیاز نفر اول</label>
+   <input id="newPoints" type="number" value="100" min="1" max="10000">
+   <button class="btn" onclick="createChallenge()">انتشار چالش 🚀</button>
+   <h3 style="margin-top:25px">چالش‌های منتشرشده</h3>
+   <div id="adminChallengeList"></div>
+  </div>
 
- <section id="settingsPage" class="card hidden">
-  <h3>تنظیمات استودیو</h3>
-  <div class="field"><label>نام سازنده</label><input id="ownerName" placeholder="نام شما"></div>
-  <button class="btn" onclick="saveOwner()">ذخیره تنظیمات</button>
-  <p class="sub" style="margin-top:18px">اطلاعات این نسخه در حافظه مرورگر ذخیره می‌شود. برای اتصال واقعی، باید بک‌اند امن و API رسمی سروش پلاس راه‌اندازی شود.</p>
+  <div id="membersTab" class="hidden card">
+   <h3>👥 کاربران ثبت‌شده</h3>
+   <div id="memberList"></div>
+   <h3 style="margin-top:25px">🏆 امتیازها</h3>
+   <div id="adminRanking"></div>
+  </div>
+
+  <div id="controlTab" class="hidden card">
+   <h3>🎨 کنترل ظاهر سایت</h3>
+   <label>رنگ اصلی</label>
+   <input id="themeColor" type="color" value="#16aaff">
+   <label>رنگ دوم</label>
+   <input id="themeColor2" type="color" value="#a855f7">
+   <label>عنوان صفحه</label>
+   <input id="customTitle" placeholder="عنوان دلخواه سایت">
+   <label>پیام خوش‌آمدگویی</label>
+   <input id="customText" placeholder="پیام دلخواه">
+   <button class="btn" onclick="changeTheme()">اعمال تغییرات</button>
+   <hr style="border-color:var(--line);margin:22px 0">
+   <h3>⚡ حالت ویژه مسابقه</h3>
+   <p class="muted">افکت ویژه و بنر مسابقه را برای همه بازدیدکنندگان همین مرورگر فعال می‌کند.</p>
+   <button class="btn" onclick="toggleEvent()">فعال / غیرفعال کردن EVENT MODE</button>
+   <hr style="border-color:var(--line);margin:22px 0">
+   <button class="btn secondary" onclick="toggleRain()">روشن / خاموش کردن باران</button>
+   <button class="btn danger" onclick="resetData()">پاک‌کردن اطلاعات محلی</button>
+  </div>
  </section>
 </main>
+
+<footer>☆ CHALLENGE WORLD | ساخته‌شده برای رقابت</footer>
 </div>
 
 <script>
-let buttons=[];
-let projects=JSON.parse(localStorage.getItem('soroushProjects')||'[]');
 const $=id=>document.getElementById(id);
-function fa(n){return Number(n).toLocaleString('fa-IR')}
-function update(){
- $('previewName').textContent=$('botName').value||'ربات من';
- $('previewWelcome').textContent=$('welcomeText').value||'سلام! به ربات ما خوش آمدی 👋';
- $('previewButtons').innerHTML='';
- $('buttonList').innerHTML='';
- $('commandList').innerHTML='';
- if(!buttons.length)$('buttonList').innerHTML='<div class="empty">هنوز دکمه‌ای اضافه نکردی.</div>';
- buttons.forEach((b,i)=>{
-  const item=document.createElement('div');item.className='item';
-  const span=document.createElement('span');span.textContent='🔘 '+b.name;
-  const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{buttons.splice(i,1);update()};
-  item.append(span,del);$('buttonList').append(item);
-  const pb=document.createElement('button');pb.textContent=b.name;
-  pb.onclick=()=>{ $('previewWelcome').textContent=b.reply||'برای این دکمه پاسخی تنظیم نشده است.' };
-  $('previewButtons').append(pb);
-  const cmd=document.createElement('div');cmd.className='item';
-  const txt=document.createElement('span');txt.textContent=b.name+' ← '+b.reply;
-  cmd.append(txt);$('commandList').append(cmd);
+const KEY='star_challenge_data_v1';
+let currentUser='';
+let isAdmin=false;
+let rainOn=true;
+
+function freshData(){
+ return {
+  users:{},
+  challenges:[],
+  theme:'#16aaff',
+  theme2:'#a855f7',
+  title:'به دنیای چالش خوش آمدی',
+  subtitle:'آماده‌ای مهارتت رو ثابت کنی؟',
+  event:false,
+  answers:{}
+ };
+}
+function loadData(){
+ try{
+  return Object.assign(freshData(),JSON.parse(localStorage.getItem(KEY)||'{}'));
+ }catch(e){return freshData()}
+}
+let data=loadData();
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+}
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+function safe(v){return String(v??'')}
+function login(){
+ const name=$('username').value.trim();
+ if(!name){alert('اول اسمت رو وارد کن.');return}
+ if(name.length>24){alert('اسم خیلی طولانیه.');return}
+ currentUser=name;
+ isAdmin=name.toLowerCase()==='mari_1';
+ if(!data.users[name]){
+  data.users[name]={points:0,wins:0,joined:new Date().toLocaleString('fa-IR')};
+ }
+ save();
+ $('login').classList.add('hidden');
+ $('site').classList.remove('hidden');
+ $('headerStatus').textContent=isAdmin?'● مدیر سایت':'● کاربر آنلاین';
+ $('welcomeUser').textContent='سلام '+name+' عزیز!';
+ $('adminView').classList.toggle('hidden',!isAdmin);
+ $('userView').classList.toggle('hidden',isAdmin);
+ render();
+}
+function logout(){
+ currentUser='';isAdmin=false;
+ $('site').classList.add('hidden');
+ $('login').classList.remove('hidden');
+ $('headerStatus').textContent='● آماده ورود';
+}
+function render(){
+ $('heroTitle').textContent=data.title;
+ $('heroText').textContent=data.subtitle;
+ $('eventBanner').classList.toggle('hidden',!data.event);
+ $('hero').classList.toggle('event',data.event);
+ $('challengeCount').textContent=fa(data.challenges.filter(c=>c.active).length);
+ $('userCount').textContent=fa(Object.keys(data.users).length);
+ $('myPoints').textContent=fa(data.users[currentUser]?.points||0);
+ $('profileName').textContent='نام: '+currentUser;
+ $('profilePoints').textContent='امتیاز: '+fa(data.users[currentUser]?.points);
+ $('profileWins').textContent='پاسخ‌های برنده: '+fa(data.users[currentUser]?.wins);
+ renderChallenges();
+ renderAdmin();
+ renderRanking();
+ applyTheme();
+}
+function renderChallenges(){
+ const box=$('challengeList');box.replaceChildren();
+ const active=data.challenges.filter(c=>c.active);
+ if(!active.length){box.innerHTML='<div class="empty">فعلاً چالش فعالی وجود ندارد.</div>';return}
+ active.forEach(c=>{
+  const div=document.createElement('div');div.className='challenge';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=c.category;
+  const title=document.createElement('h3');title.textContent=c.title;
+  const q=document.createElement('p');q.className='muted';q.textContent=c.question;
+  const form=document.createElement('div');
+  const input=document.createElement('input');input.placeholder='پاسخت را بنویس...';
+  input.maxLength=120;
+  const btn=document.createElement('button');btn.className='btn';btn.textContent='ارسال پاسخ';
+  const result=document.createElement('p');result.className='muted';
+  const old=data.answers[c.id]?.[currentUser];
+  if(old){input.disabled=true;btn.disabled=true;result.textContent=old.correct?'پاسخ ثبت شده؛ امتیاز: '+fa(old.points):'پاسخت قبلاً ثبت شده است.'}
+  btn.onclick=()=>submitAnswer(c,input,result);
+  form.append(input,btn,result);
+  div.append(tag,title,q,form);box.append(div);
  });
- $('buttonCount').textContent=fa(buttons.length);
- $('messageCount').textContent=fa(buttons.length+1);
- $('projectCount').textContent=fa(projects.length);
 }
-function addButton(){
- const name=$('buttonName').value.trim(),reply=$('buttonReply').value.trim();
- if(!name||!reply){alert('عنوان دکمه و متن پاسخ را وارد کن.');return}
- buttons.push({name,reply});
- $('buttonName').value='';$('buttonReply').value='';
- update();
+function submitAnswer(c,input,result){
+ const answer=input.value.trim();
+ if(!answer){alert('پاسخت رو وارد کن.');return}
+ data.answers[c.id]=data.answers[c.id]||{};
+ if(data.answers[c.id][currentUser]){
+  alert('برای این چالش قبلاً پاسخ دادی.');return;
+ }
+ const correct=answer.localeCompare(c.answer,'fa',{sensitivity:'base'})===0;
+ let points=0;
+ if(correct){
+  const winners=Object.values(data.answers[c.id]).filter(x=>x.correct).length;
+  points=Math.max(10,c.points-[0,20,40][Math.min(winners,2)]);
+  data.users[currentUser].points+=points;
+  data.users[currentUser].wins++;
+ }
+ data.answers[c.id][currentUser]={
+  answer,correct,points,time:Date.now()
+ };
+ save();
+ result.textContent=correct?'آفرین! پاسخ صحیح بود. امتیاز: '+fa(points):'پاسخ ثبت شد؛ این پاسخ صحیح نیست.';
+ input.disabled=true;
+ render();
 }
-function currentProject(){
- return {name:$('botName').value||'ربات بدون نام',welcome:$('welcomeText').value,buttons:buttons,date:new Date().toLocaleString('fa-IR')};
+function createChallenge(){
+ const title=$('newTitle').value.trim();
+ const question=$('newQuestion').value.trim();
+ const answer=$('newAnswer').value.trim();
+ const points=Number($('newPoints').value);
+ if(!title||!question||!answer){alert('همه فیلدها رو پر کن.');return}
+ if(!Number.isFinite(points)||points<1){alert('امتیاز معتبر وارد کن.');return}
+ data.challenges.unshift({
+  id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+  title,question,answer,points,
+  category:$('newCategory').value,
+  active:true
+ });
+ save();
+ $('newTitle').value='';$('newQuestion').value='';$('newAnswer').value='';
+ render();
+ alert('چالش منتشر شد!');
 }
-function saveProject(){
- const p=currentProject();
- projects.push(p);
- localStorage.setItem('soroushProjects',JSON.stringify(projects));
- update();alert('پروژه روی همین دستگاه ذخیره شد.');
+function renderAdmin(){
+ const box=$('adminChallengeList');box.replaceChildren();
+ if(!data.challenges.length)box.innerHTML='<div class="empty">هنوز چالشی نساختی.</div>';
+ data.challenges.forEach(c=>{
+  const div=document.createElement('div');div.className='listitem';
+  const span=document.createElement('span');span.textContent=c.title+(c.active?' (فعال)':' (بسته)');
+  const toggle=document.createElement('button');toggle.className='btn secondary';toggle.textContent=c.active?'بستن':'فعال‌کردن';
+  toggle.onclick=()=>{c.active=!c.active;save();render()};
+  const del=document.createElement('button');del.className='btn danger';del.textContent='حذف';
+  del.onclick=()=>{if(confirm('این چالش حذف شود؟')){data.challenges=data.challenges.filter(x=>x.id!==c.id);save();render()}};
+  div.append(span,toggle,del);box.append(div);
+ });
+ const members=$('memberList');members.replaceChildren();
+ Object.entries(data.users).forEach(([name,u])=>{
+  const div=document.createElement('div');div.className='listitem';
+  const span=document.createElement('span');span.textContent='👤 '+name+' — '+fa(u.points)+' امتیاز';
+  const date=document.createElement('small');date.textContent=u.joined||'';
+  div.append(span,date);members.append(div);
+ });
+ if(!Object.keys(data.users).length)members.innerHTML='<div class="empty">هنوز کاربری وارد نشده است.</div>';
 }
-function exportProject(){
- const data=JSON.stringify(currentProject(),null,2);
- const blob=new Blob([data],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='soroush-bot.json';a.click();
- URL.revokeObjectURL(url);
-}
-function renderProjects(){
- $('savedProjects').innerHTML='';
- if(!projects.length){$('savedProjects').innerHTML='<div class="empty">هنوز پروژه‌ای ذخیره نشده است.</div>';return}
- projects.forEach((p,i)=>{
-  const item=document.createElement('div');item.className='item';
-  const info=document.createElement('span');info.textContent='🤖 '+p.name+' — '+p.date;
-  const load=document.createElement('button');load.textContent='بازکردن';
-  load.onclick=()=>{ $('botName').value=p.name; $('welcomeText').value=p.welcome;buttons=p.buttons||[];showPage('builder');update()};
-  item.append(info,load);$('savedProjects').append(item);
+function renderRanking(){
+ const sorted=Object.entries(data.users).sort((a,b)=>b[1].points-a[1].points);
+ ['rankingList','adminRanking'].forEach(id=>{
+  const box=$(id);if(!box)return;box.replaceChildren();
+  if(!sorted.length){box.innerHTML='<div class="empty">هنوز امتیازی ثبت نشده.</div>';return}
+  sorted.forEach(([name,u],i)=>{
+   const div=document.createElement('div');div.className='listitem';
+   const span=document.createElement('span');span.textContent=['🥇','🥈','🥉'][i]||('🏅 '+(i+1))+' '+name;
+   const pts=document.createElement('strong');pts.textContent=fa(u.points)+' امتیاز';
+   div.append(span,pts);box.append(div);
+  });
  });
 }
-function showPage(page){
- ['builder','commands','projects','settings'].forEach(p=>$(p+'Page').classList.toggle('hidden',p!==page));
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
- $('pageTitle').textContent={builder:'سازنده ربات',commands:'مدیریت پیام‌ها',projects:'پروژه‌های من',settings:'تنظیمات'}[page];
- if(page==='projects')renderProjects();
+function showUserTab(tab,btn){
+ ['challenges','ranking','profile'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==tab));
+ document.querySelectorAll('#userView .tab').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
 }
-document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>showPage(n.dataset.page));
-$('botName').addEventListener('input',update);
-$('welcomeText').addEventListener('input',update);
-function saveOwner(){localStorage.setItem('soroushOwner',$('ownerName').value);alert('تنظیمات ذخیره شد.')}
-$('ownerName').value=localStorage.getItem('soroushOwner')||'';
-update();
+function showAdminTab(tab,btn){
+ ['create','members','control'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==tab));
+ document.querySelectorAll('#adminView .tab').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+function changeTheme(){
+ data.theme=$('themeColor').value;
+ data.theme2=$('themeColor2').value;
+ data.title=$('customTitle').value.trim()||data.title;
+ data.subtitle=$('customText').value.trim()||data.subtitle;
+ save();render();alert('ظاهر تغییر کرد.');
+}
+function applyTheme(){
+ document.documentElement.style.setProperty('--blue',data.theme);
+ document.documentElement.style.setProperty('--purple',data.theme2);
+}
+function toggleEvent(){
+ data.event=!data.event;save();render();
+}
+function toggleRain(){
+ rainOn=!rainOn;
+ $('rain').style.display=rainOn?'block':'none';
+}
+function resetData(){
+ if(!confirm('تمام اطلاعات ذخیره‌شده در این مرورگر پاک شود؟'))return;
+ localStorage.removeItem(KEY);
+ data=freshData();logout();render();
+}
+ 
+// Digital rain animation
+const canvas=$('rain'),ctx=canvas.getContext('2d');
+let drops=[];
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ drops=Array.from({length:Math.floor(innerWidth/16)},()=>Math.random()*innerHeight);
+}
+function animate(){
+ if(rainOn){
+  ctx.fillStyle='rgba(5,8,20,.13)';
+  ctx.fillRect(0,0,innerWidth,innerHeight);
+  ctx.fillStyle=data.theme;
+  ctx.font='13px monospace';
+  drops.forEach((y,i)=>{
+   const char=Math.random()>.5?'1':'0';
+   ctx.fillText(char,i*16,y);
+   if(y>innerHeight&&Math.random()>.97)drops[i]=0;
+   else drops[i]=y+3+Math.random()*4;
+  });
+ }
+ requestAnimationFrame(animate);
+}
+addEventListener('resize',resize);
+resize();animate();
+applyTheme();
 </script>
 </body>
 </html>
