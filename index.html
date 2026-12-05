@@ -2,1267 +2,272 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STAR ☆ | Infinite Galaxy</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>STAR ☆ | فراتر از بازی</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 :root{
- --bg:#040907;
- --panel:#0d1b14;
- --panel2:#14291d;
- --green:#baff45;
- --green2:#65ee9a;
- --gold:#ffd36b;
- --purple:#bb8cff;
- --blue:#68d9ff;
- --red:#ff7777;
- --white:#efffea;
- --muted:#91a99a;
- --border:#baff4530;
- --glow:0 0 25px #baff4540;
+ --bg:#050607;--panel:#0b1110;--panel2:#101917;--line:rgba(95,255,177,.15);
+ --green:#62ffb0;--green2:#18d982;--mint:#b5ffe0;--red:#ff3157;--gold:#ffd36b;
+ --purple:#b68cff;--text:#eafff3;--muted:#89a69a;--shadow:0 20px 70px #000b;
+ --radius:22px;--font:'Vazirmatn',Tahoma,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- min-height:100vh;
- background:
- radial-gradient(ellipse at 50% 0%,#183b2877,transparent 45%),
- radial-gradient(ellipse at 100% 80%,#132b2677,transparent 45%),
- var(--bg);
- color:var(--white);
- font-family:Vazirmatn,sans-serif;
- overflow-x:hidden;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.hidden{display:none!important}
-#universe{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:-3;pointer-events:none;
-}
-.ambient,.scanlines{
- position:fixed;inset:0;pointer-events:none;
-}
-.ambient{z-index:-2;background:radial-gradient(circle at center,transparent,#020605aa)}
-.scanlines{
- z-index:20;opacity:.035;
- background:repeating-linear-gradient(0deg,transparent 0 3px,#baff45 4px);
-}
-header{
- position:sticky;top:0;z-index:15;
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap;padding:12px 4%;
- background:#07100de8;border-bottom:1px solid var(--border);
- backdrop-filter:blur(20px);
-}
-.logo{
- font-size:26px;font-weight:900;color:var(--green);
- letter-spacing:2px;text-shadow:0 0 20px #baff4577;
-}
-.logo span{color:var(--gold);display:inline-block;animation:orbit 7s linear infinite}
-@keyframes orbit{to{transform:rotate(360deg)}}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-.nav-btn,.btn{
- color:var(--green);border:1px solid #baff4550;
- background:linear-gradient(145deg,#203b2c,#0b1711);
- border-radius:12px;padding:9px 13px;
- box-shadow:inset 0 1px 0 #ffffff17,0 5px 0 #050b08;
- transition:.2s;
-}
-.nav-btn:hover,.btn:hover{
- transform:translateY(-3px);
- box-shadow:0 8px 18px #baff4522,0 5px 0 #050b08;
- border-color:var(--green);
-}
-.btn.primary{
- color:#07100a;font-weight:900;
- background:linear-gradient(135deg,#d9ff8a,#8ae83d);
-}
-.btn.gold{color:var(--gold);border-color:#ffd36b88}
-.btn.purple{color:#d8b8ff;border-color:#bb8cff88}
-.btn.red{color:#ffaaaa;border-color:#ff777788}
-.btn.small{font-size:12px;padding:6px 10px}
-.panda{
- display:inline-block;vertical-align:middle;
- width:17px;height:17px;margin-left:5px;
- image-rendering:pixelated;position:relative;
- background:
- linear-gradient(90deg,transparent 15%,#111 15% 35%,transparent 35% 65%,#111 65% 85%,transparent 85%),
- linear-gradient(0deg,#fff 0 25%,transparent 25% 75%,#fff 75%);
- border-radius:5px;
- box-shadow:inset 0 0 0 2px #f4fff0,0 0 7px #baff4544;
-}
-.panda:before{
- content:"";position:absolute;inset:5px 3px 4px;
- background:
- radial-gradient(circle at 25% 30%,#111 0 2px,transparent 2.5px),
- radial-gradient(circle at 75% 30%,#111 0 2px,transparent 2.5px),
- radial-gradient(circle at 50% 70%,#111 0 1.5px,transparent 2px);
-}
-main{max-width:1250px;margin:auto;padding:25px 17px 80px}
-.page{display:none;animation:appear .4s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero{
- position:relative;min-height:480px;padding:40px 20px;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;overflow:hidden;
- border:1px solid #baff4544;border-radius:30px;
- background:
- radial-gradient(ellipse at 50% 70%,#4cba5c25,transparent 55%),
- linear-gradient(145deg,#142c21dd,#07100ddd);
- box-shadow:0 30px 80px #0008,inset 0 1px #ffffff18;
- perspective:1000px;transform-style:preserve-3d;
-}
-.hero:before{
- content:"";position:absolute;inset:-40%;
- background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 12deg,#baff4507 13deg 14deg);
- animation:spin 80s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-content{position:relative;z-index:2}
-.hero h1{
- font-size:clamp(38px,8vw,78px);margin:10px 0;
- color:var(--green);font-weight:900;
- text-shadow:0 0 15px #baff4588,0 0 45px #baff4544;
- transform:translateZ(35px);
-}
-.hero p{color:#b3c9b8;max-width:560px;line-height:2}
-.hero-star{font-size:46px;color:var(--gold);animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-14px) rotate(12deg)}}
-.planet-scene{
- width:240px;height:230px;position:relative;
- perspective:800px;margin:12px auto 20px;
-}
-.planet{
- width:160px;height:160px;border-radius:50%;
- position:absolute;top:30px;left:40px;
- background:
- radial-gradient(circle at 30% 25%,#e0ffab 0 2%,transparent 3%),
- radial-gradient(ellipse at 30% 35%,#9eff65 0 10%,transparent 35%),
- radial-gradient(ellipse at 70% 70%,#153d29 0 14%,transparent 35%),
- radial-gradient(circle at 35% 30%,#baff45,#3c9c4c 45%,#102b21 80%);
- box-shadow:inset -22px -16px 30px #020906aa,
- inset 10px 8px 22px #d8ff9d88,
- 0 0 40px #7cff5a77,0 0 90px #5fff3544;
- transform-style:preserve-3d;
- animation:planetSpin 16s linear infinite;
-}
-.planet:before{
- content:"";position:absolute;inset:0;border-radius:50%;
- background:repeating-linear-gradient(25deg,transparent 0 13px,#e6ffad22 14px 18px,transparent 19px 31px);
-}
-.planet-ring{
- position:absolute;top:78px;left:0;width:240px;height:75px;
- border:8px solid #baff45aa;border-radius:50%;
- transform:rotateX(68deg) rotateZ(-20deg);
- box-shadow:0 0 16px #baff45,inset 0 0 12px #baff45;
-}
-@keyframes planetSpin{to{transform:rotateY(360deg) rotateX(10deg)}}
-.section-title{
- color:var(--green);font-size:23px;margin:32px 0 15px;
- display:flex;align-items:center;gap:10px;
-}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
-.card{
- position:relative;overflow:hidden;
- background:linear-gradient(145deg,#193326,#0a1510);
- border:1px solid var(--border);border-radius:19px;
- padding:17px;box-shadow:0 14px 30px #0006,inset 0 1px #ffffff13;
- transition:transform .25s,border .25s,box-shadow .25s;
- transform-style:preserve-3d;
-}
-.card:before{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(125deg,#ffffff0c,transparent 35%,#baff4508);
-}
-.card h3{margin:7px 0;color:var(--green)}
-.card p{font-size:14px;line-height:1.9;color:#bfd0c2}
-.card-icon{font-size:30px;filter:drop-shadow(0 0 9px #baff4588);transform:translateZ(20px)}
-.tag{
- display:inline-block;border:1px solid #baff4533;
- border-radius:20px;padding:4px 10px;
- font-size:11px;color:var(--green);background:#baff4510;
-}
-.goldtext{color:var(--gold);font-weight:900}
-.muted{color:var(--muted);font-size:13px}
-.panel{
- padding:20px;border-radius:19px;
- border:1px solid var(--border);
- background:linear-gradient(145deg,#14261c,#09140e);
- box-shadow:0 15px 35px #0005;
-}
-.stat{text-align:center}
-.stat strong{display:block;font-size:30px;color:var(--green)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-input,textarea,select{
- display:block;width:100%;padding:12px;margin:7px 0 14px;
- border:1px solid #42634a;border-radius:11px;
- background:#08120c;color:#fff;outline:none;
-}
-input:focus,textarea:focus,select:focus{
- border-color:var(--green);box-shadow:0 0 12px #baff4522;
-}
-textarea{min-height:90px;resize:vertical}
-label{font-size:13px;color:#c5ddc8}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
-.tabs button.active{background:var(--green);color:#07100a}
-.line{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;flex-wrap:wrap;padding:12px 3px;
- border-bottom:1px solid #ffffff16;
-}
-.badge{
- display:inline-block;padding:5px 9px;border-radius:9px;
- color:var(--gold);background:#ffd36b15;font-size:12px;
-}
-.shop-card{min-height:230px;display:flex;flex-direction:column}
-.shop-art{
- height:95px;display:grid;place-items:center;
- perspective:500px;position:relative;
-}
-.shop-art span{
- font-size:55px;display:block;
- filter:drop-shadow(0 10px 9px #0009);
- transform:rotateY(-15deg) rotateX(10deg);
- animation:float 4s infinite;
-}
-.shop-card .buyline{margin-top:auto}
-.rarity-common{border-color:#9bb2a0}
-.rarity-rare{border-color:#68d9ff88}
-.rarity-epic{border-color:#bb8cff99}
-.rarity-legendary{border-color:#ffd36baa;box-shadow:0 0 20px #ffd36b12}
-.modal-bg{
- position:fixed;inset:0;z-index:30;background:#000b;
- display:none;align-items:center;justify-content:center;padding:18px;
-}
-.modal-bg.show{display:flex}
-.modal{
- width:min(480px,100%);background:#102019;
- border:1px solid #baff4588;border-radius:20px;padding:22px;
- box-shadow:0 0 45px #baff4522;
-}
-#toast{
- display:none;position:fixed;z-index:40;bottom:20px;left:50%;
- transform:translateX(-50%);background:var(--green);color:#07100a;
- padding:12px 20px;border-radius:12px;font-weight:900;
- box-shadow:0 0 25px #baff4588;max-width:90%;text-align:center;
-}
-.galaxy-map{
- position:relative;min-height:360px;overflow:hidden;
- border:1px solid #baff4566;border-radius:25px;
- background:
- radial-gradient(circle at 50% 50%,#baff4520,transparent 35%),
- radial-gradient(circle at 20% 20%,#68d9ff18,transparent 35%),#07110e;
- perspective:900px;
-}
-.galaxy-core{
- position:absolute;width:85px;height:85px;
- left:calc(50% - 42px);top:calc(50% - 42px);
- border-radius:50%;
- background:radial-gradient(circle at 30% 25%,#fff,#baff45 20%,#278a50 60%,#06140c);
- box-shadow:0 0 35px #baff45,0 0 80px #baff4577;
- animation:corePulse 3s infinite alternate;
-}
-@keyframes corePulse{to{transform:scale(1.13);filter:hue-rotate(25deg)}}
-.galaxy-node{
- position:absolute;width:62px;height:62px;border-radius:50%;
- display:grid;place-items:center;font-size:26px;cursor:pointer;
- background:radial-gradient(circle at 30% 25%,#fff,#baff45 10%,#286b43 65%,#06100a);
- box-shadow:inset -9px -8px 15px #0009,0 0 22px #baff4588;
- transform:translateZ(30px);transition:.3s;
-}
-.galaxy-node:hover{transform:scale(1.3) translateZ(65px);box-shadow:0 0 35px var(--green)}
-.node-a{left:15%;top:20%}
-.node-b{right:15%;top:18%}
-.node-c{left:18%;bottom:15%}
-.node-d{right:17%;bottom:16%}
-.galaxy-orbit{
- position:absolute;width:260px;height:130px;
- left:calc(50% - 130px);top:calc(50% - 65px);
- border:1px solid #baff4566;border-radius:50%;
- transform:rotateX(65deg) rotateZ(-20deg);
-}
-.relic{
- display:inline-grid;place-items:center;width:65px;height:65px;
- border-radius:18px;background:linear-gradient(145deg,#baff4522,#68d9ff11);
- border:1px solid #baff4577;box-shadow:0 12px 25px #0008,inset 0 1px #fff3;
- font-size:30px;animation:relicFloat 3s ease-in-out infinite;
-}
-@keyframes relicFloat{50%{transform:translateY(-12px) rotateY(18deg)}}
-.quest-progress{
- height:12px;border-radius:20px;background:#ffffff18;overflow:hidden;margin:12px 0;
-}
-.quest-progress span{
- display:block;height:100%;width:0;border-radius:20px;
- background:linear-gradient(90deg,var(--green2),var(--green));
- box-shadow:0 0 15px var(--green);transition:width .5s;
-}
-.wheel{
- width:220px;height:220px;margin:18px auto;border-radius:50%;
- border:7px solid #baff45;
- background:conic-gradient(#baff45 0 45deg,#172e21 45deg 90deg,#ffd36b 90deg 135deg,#172e21 135deg 180deg,#68d9ff 180deg 225deg,#172e21 225deg 270deg,#bb8cff 270deg 315deg,#172e21 315deg 360deg);
- box-shadow:0 0 30px #baff4566,inset 0 0 25px #0009;
- display:grid;place-items:center;font-size:38px;
- transition:transform 4s cubic-bezier(.12,.75,.12,1);
-}
-#starHunt{
- width:100%;height:220px;position:relative;overflow:hidden;
- border:1px solid #baff4577;border-radius:18px;
- background:radial-gradient(ellipse,#163b2b,#050b08);
- cursor:crosshair;
-}
-.hunt-star{
- position:absolute;font-size:26px;cursor:pointer;
- filter:drop-shadow(0 0 10px var(--gold));
- animation:float 1.5s infinite;background:transparent;border:0;
-}
-.float-label{
- display:inline-block;padding:7px 12px;border:1px solid #baff4577;
- border-radius:20px;color:var(--green);background:#baff4510;
-}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
-@media(max-width:650px){
- header{position:relative}
- nav{width:100%}
- nav button{flex:1;font-size:11px;padding:8px 5px}
- .hero{min-height:400px}
- .planet-scene{transform:scale(.85)}
- .galaxy-map{min-height:290px}
- .galaxy-node{width:48px;height:48px}
-}
+::selection{background:var(--green);color:#00150b}
+#stars{position:fixed;inset:0;z-index:-5;width:100%;height:100%;opacity:.8}
+.ambient{position:fixed;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(ellipse at 75% 15%,#0d513327,transparent 35%),radial-gradient(ellipse at 8% 85%,#123b2b26,transparent 35%),linear-gradient(180deg,#050807 0%,#030505 100%)}
+.grid-bg{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.13;background-image:linear-gradient(#2eff9a12 1px,transparent 1px),linear-gradient(90deg,#2eff9a12 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+.scanline{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.09;background:repeating-linear-gradient(0deg,transparent 0 3px,#b6ffda 4px,transparent 5px)}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;max-width:1800px;margin:auto}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 17px;border-left:1px solid var(--line);background:linear-gradient(180deg,#09110fef,#050908ed);backdrop-filter:blur(20px);display:flex;flex-direction:column;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 10px 24px}
+.brand-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#03130b;font-weight:900;font-size:25px;background:linear-gradient(145deg,#c1ffe0,var(--green) 55%,#0c9d61);box-shadow:0 0 28px #32ff9a55,inset 0 1px #fff}
+.brand strong{font-size:21px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.side-label{font-size:10px;color:#577569;padding:13px 13px 8px;letter-spacing:2px}
+.nav{display:grid;gap:7px}
+.nav button{border:1px solid transparent;color:#9bb8aa;background:transparent;text-align:right;padding:12px 13px;border-radius:14px;display:flex;align-items:center;gap:12px;transition:.25s}
+.nav button .ico{width:25px;text-align:center;font-size:18px}
+.nav button:hover{background:#10231b;color:var(--mint);transform:translateX(-3px)}
+.nav button.active{background:linear-gradient(100deg,#123b2a,#0b1712);border-color:#4cffad40;color:var(--green);box-shadow:inset -3px 0 var(--green),0 8px 25px #0005}
+.side-bottom{margin-top:auto}
+.mini-user{padding:13px;border:1px solid var(--line);border-radius:17px;background:#0b1712;display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#164c35,#0b2017);border:1px solid #6affb466;display:grid;place-items:center;color:var(--green);font-weight:900}
+.mini-user b{font-size:12px}.mini-user small{display:block;color:var(--muted);font-size:10px}
+main{min-width:0;padding:24px clamp(15px,3vw,42px) 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}
+.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--green);font-weight:600}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:#0a1410;color:#b9d8ca;font-size:11px}
+.pill strong{color:var(--gold)}
+.icon-btn{width:39px;height:39px;border-radius:13px;border:1px solid var(--line);background:#0b1511;color:var(--green)}
+.page{display:none;animation:pageIn .45s ease both}.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{position:relative;min-height:330px;overflow:hidden;border:1px solid #55ffad30;border-radius:30px;background:radial-gradient(ellipse at 77% 55%,#1aff8b25,transparent 35%),linear-gradient(115deg,#0b1511,#07100d 58%,#10261a);box-shadow:var(--shadow);padding:clamp(25px,4vw,48px);display:flex;align-items:center;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#42ffad09 50%,transparent 65%);animation:sweep 8s linear infinite}
+@keyframes sweep{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+.hero-copy{max-width:570px;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:10px;letter-spacing:2px;border:1px solid #5affad45;padding:7px 11px;border-radius:99px;background:#0b2118}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3;box-shadow:0 0 2px var(--green)}}
+.hero h1{font-size:clamp(35px,5vw,62px);line-height:1.2;margin:18px 0 12px;font-weight:900;letter-spacing:-2px}
+.hero h1 span{color:var(--green);text-shadow:0 0 30px #42ff9b55}
+.hero p{color:#a1bdb0;line-height:2;font-size:13px;max-width:490px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid transparent;padding:11px 17px;border-radius:13px;font-size:12px;font-weight:700;transition:.25s}
+.btn-primary{background:linear-gradient(135deg,#baffdc,#4dffa5 60%,#17c77b);color:#03150c;box-shadow:0 8px 28px #35ff9a2c}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px #35ff9a55}
+.btn-ghost{background:#102019;color:#b8e9d1;border-color:#5affad30}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.hero-art{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:min(37%,390px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;perspective:700px}
+.planet{width:65%;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 30% 25%,#c4ffe2 0,#55fca7 8%,#168e5d 28%,#063c29 62%,#020d09 100%);box-shadow:inset -25px -20px 35px #000c,0 0 65px #28ff9b45;animation:planetFloat 6s ease-in-out infinite}
+.planet:before{content:"";position:absolute;inset:-23%;border:2px solid #9bffd7aa;border-radius:50%;transform:rotateX(70deg) rotateZ(-20deg);box-shadow:0 0 18px #3affaa66}
+.planet:after{content:"";position:absolute;inset:-10%;border-radius:50%;border:1px dashed #9affd766;transform:rotateX(70deg) rotateZ(25deg)}
+@keyframes planetFloat{50%{transform:translateY(-12px) rotateY(18deg)}}
+.orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);top:13%;left:23%}
+.hero-watermark{position:absolute;right:43%;top:10%;font-size:180px;color:#6bffb009;font-weight:900;z-index:-1}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 15px}
+.section-head h2{margin:0;font-size:19px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.section-head a{color:var(--green);font-size:11px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.stat,.card{border:1px solid var(--line);background:linear-gradient(145deg,#0e1915ed,#09100df2);border-radius:20px;box-shadow:0 15px 40px #0005;position:relative;overflow:hidden}
+.stat{padding:17px;transition:.3s;transform-style:preserve-3d}
+.stat:hover,.card:hover{border-color:#5dffad70;box-shadow:0 20px 45px #0008,0 0 25px #36ff9a0b;transform:translateY(-4px)}
+.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#48ff9b0a;left:-30px;top:-40px}
+.stat .s-icon{font-size:19px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:9px}.stat strong{font-size:24px;display:block;margin-top:3px}
+.stat strong em{font-size:10px;color:var(--green);font-style:normal}
+.grid-2{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}
+.card{padding:19px;transition:.3s}
+.card h3{margin:0 0 7px;font-size:14px}.muted{color:var(--muted);font-size:11px;line-height:1.9}
+.progress{height:8px;border-radius:99px;background:#1a2a22;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#18c878,#a5ffd1);border-radius:99px;box-shadow:0 0 15px #48ff9b66;transition:width .5s}
+.quest{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff0b}
+.quest:last-child{border:0}.quest-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#143325;color:var(--green);font-size:18px}
+.quest b{font-size:11px}.quest small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.quest .push{margin-right:auto;color:var(--gold);font-size:11px}
+.page-title{font-size:28px;font-weight:900;margin:6px 0}.page-sub{color:var(--muted);font-size:12px;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.challenge-card{padding:0}
+.challenge-cover{height:125px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1b7149,#0b2117 50%,#080d0b);display:grid;place-items:center;font-size:45px}
+.challenge-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1511,transparent 60%)}
+.challenge-body{padding:16px}
+.tag{font-size:9px;padding:5px 8px;border-radius:99px;background:#143525;color:var(--green);display:inline-block}
+.challenge-body h3{margin:10px 0 5px;font-size:14px}
+.challenge-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:12px 0}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-art{height:145px;border-radius:15px;background:radial-gradient(circle at 50% 45%,#1d6b49,#0b1c14 65%);display:grid;place-items:center;font-size:57px;position:relative;overflow:hidden}
+.product-art:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #83ffc33b;border-radius:50%;box-shadow:0 0 30px #43ff9b20}
+.product-card{padding:12px}.product-card h3{font-size:13px;margin:12px 0 4px}.price{color:var(--gold);font-size:12px;font-weight:800}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.profile-layout{display:grid;grid-template-columns:300px 1fr;gap:15px}
+.profile-hero{text-align:center;padding:25px}
+.big-avatar{width:95px;height:95px;border-radius:30px;margin:0 auto 15px;display:grid;place-items:center;font-size:43px;background:radial-gradient(circle at 35% 20%,#c2ffe1,#28b978 40%,#082d1c 75%);box-shadow:0 0 45px #3aff9a35;border:2px solid #a1ffd4}
+.level-ring{width:110px;height:110px;border-radius:50%;border:2px solid #55ffad66;display:grid;place-items:center;margin:auto auto 15px;box-shadow:0 0 25px #38ff9a22}
+.level-ring strong{font-size:27px;color:var(--green)}
+.table{width:100%;border-collapse:collapse;font-size:11px}.table th,.table td{text-align:right;padding:13px 9px;border-bottom:1px solid #ffffff0c}.table th{color:var(--muted);font-weight:500}.table tr:first-child td{color:var(--gold)}
+.rank-num{width:25px;height:25px;border-radius:8px;display:inline-grid;place-items:center;background:#183628;color:var(--green)}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.admin-tile{padding:18px;cursor:pointer;text-align:right}
+.admin-tile .s-icon{font-size:25px}.admin-tile h3{margin:12px 0 4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:10px;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%;background:#07100c;border:1px solid #315242;border-radius:11px;padding:11px;color:var(--text);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #4cffad12}
+.field textarea{min-height:90px;resize:vertical}
+.modal-backdrop{position:fixed;inset:0;background:#000b;backdrop-filter:blur(9px);display:none;place-items:center;z-index:100;padding:15px}
+.modal-backdrop.show{display:grid}
+.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#112019,#070d0a);border:1px solid #64ffb44d;border-radius:23px;padding:22px;box-shadow:0 25px 100px #000}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0}
+.close{border:0;background:#1a2c22;color:var(--green);width:32px;height:32px;border-radius:10px}
+.toast{position:fixed;bottom:22px;left:22px;z-index:200;background:#10251a;border:1px solid #5dffad66;color:#dffff0;padding:12px 17px;border-radius:13px;box-shadow:var(--shadow);font-size:12px;transform:translateY(100px);opacity:0;transition:.35s}
+.toast.show{transform:translateY(0);opacity:1}
+.snake{position:fixed;z-index:15;pointer-events:none;width:230px;height:320px;left:-260px;top:40%;opacity:.72;filter:drop-shadow(0 0 9px #ff123c) drop-shadow(0 0 22px #ff123c);animation:snakePass 17s linear infinite}
+@keyframes snakePass{0%{left:-270px;top:78%;transform:rotate(-18deg) scale(.8)}35%{top:25%;transform:rotate(8deg) scale(1)}70%{top:52%;transform:rotate(-8deg) scale(1.05)}100%{left:110%;top:8%;transform:rotate(20deg) scale(.8)}}
+.mobile-menu{display:none}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.wheel-wrap{display:grid;place-items:center;padding:20px}
+.wheel{width:230px;height:230px;border-radius:50%;border:8px solid #b6ffda;background:conic-gradient(#14633d 0 45deg,#0b2117 45deg 90deg,#237c50 90deg 135deg,#0b2117 135deg 180deg,#14633d 180deg 225deg,#0b2117 225deg 270deg,#237c50 270deg 315deg,#0b2117 315deg);display:grid;place-items:center;box-shadow:0 0 35px #40ff9b55;transition:transform 4s cubic-bezier(.12,.75,.15,1);position:relative}
+.wheel:after{content:"✦";font-size:42px;color:var(--gold);text-shadow:0 0 15px var(--gold)}
+@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.cards,.shop-grid{grid-template-columns:repeat(2,1fr)}.hero-art{left:1%;opacity:.65}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;right:-270px;width:255px;transition:.3s;box-shadow:var(--shadow)}.sidebar.open{right:0}.mobile-menu{display:block}.topbar{margin-bottom:17px}.hero{min-height:360px}.hero-art{width:230px;left:-25px;top:72%;opacity:.3}.hero-copy{max-width:100%}.grid-2,.profile-layout{grid-template-columns:1fr}.cards,.shop-grid{grid-template-columns:1fr 1fr}.admin-grid{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}main{padding:15px 13px 45px}}
+@media(max-width:430px){.cards,.shop-grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr}.pill.hide-mobile{display:none}.hero h1{font-size:36px}}
 </style>
 </head>
-
 <body>
-<canvas id="universe"></canvas>
-<div class="ambient"></div>
-<div class="scanlines"></div>
-
-<header>
- <div class="logo"><span>★</span> STAR ☆</div>
- <nav>
-  <button class="nav-btn" onclick="go('home')">خانه</button>
-  <button class="nav-btn" onclick="go('challenges')">چالش‌ها</button>
-  <button class="nav-btn" onclick="go('shop')">فروشگاه</button>
-  <button class="nav-btn" onclick="go('games')">بازی‌ها</button>
-  <button class="nav-btn" onclick="go('galaxy')">کهکشان</button>
-  <button class="nav-btn" onclick="go('weekly')">هفتگی</button>
-  <button class="nav-btn" onclick="go('wheelPage')">گردونه</button>
-  <button class="nav-btn" onclick="go('huntPage')">شکار ستاره</button>
-  <button class="nav-btn" onclick="go('ranking')">رتبه‌ها</button>
-  <button class="nav-btn" onclick="go('profile')">پروفایل</button>
-  <button class="nav-btn" onclick="go('admin')">مدیریت</button>
+<canvas id="stars"></canvas><div class="ambient"></div><div class="grid-bg"></div><div class="scanline"></div>
+<svg class="snake" viewBox="0 0 220 320" fill="none" aria-hidden="true">
+ <defs><linearGradient id="sn" x1="20" y1="0" x2="200" y2="320"><stop stop-color="#ff526e"/><stop offset="1" stop-color="#a60025"/></linearGradient></defs>
+ <path d="M142 20 C205 35 193 110 133 119 C68 128 29 159 56 202 C84 247 184 195 181 252 C178 303 83 318 37 278 C-9 237 25 190 69 175 C112 159 156 179 158 213" stroke="url(#sn)" stroke-width="15" stroke-linecap="round" opacity=".8"/>
+ <path d="M142 20 C205 35 193 110 133 119 C68 128 29 159 56 202 C84 247 184 195 181 252 C178 303 83 318 37 278 C-9 237 25 190 69 175 C112 159 156 179 158 213" stroke="#ff3658" stroke-width="1.5" stroke-dasharray="3 4"/>
+ <ellipse cx="145" cy="27" rx="25" ry="17" fill="#26030b" stroke="#ff3157" stroke-width="3"/><path d="M129 22l10 4m12-7 10 5" stroke="#ff8ca0" stroke-width="3" stroke-linecap="round"/><path d="M145 43q-12 16-23 13m23-13q12 16 24 11" stroke="#ff3157" stroke-width="2"/>
+</svg>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">✦</div><div><strong>STAR ☆</strong><small>NEBULA COMMUNITY</small></div></div>
+ <div class="side-label">مرکز فرماندهی</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>داشبورد</button>
+  <button data-page="missions"><span class="ico">◈</span>ماموریت‌ها</button>
+  <button data-page="shop"><span class="ico">⬡</span>بازار کهکشانی</button>
+  <button data-page="ranking"><span class="ico">♛</span>تالار قهرمانان</button>
+  <button data-page="games"><span class="ico">✧</span>بازی‌ها و شانس</button>
+  <button data-page="profile"><span class="ico">◉</span>پروفایل من</button>
  </nav>
-</header>
-
+ <div class="side-label">بخش ویژه</div>
+ <nav class="nav"><button data-page="admin" id="adminNav"><span class="ico">⌘</span>اتاق مدیریت</button></nav>
+ <div class="side-bottom"><div class="mini-user"><div class="avatar">★</div><div><b id="sideName">STAR PLAYER</b><small id="sideLevel">سطح ۱ · تازه‌وارد</small></div></div></div>
+</aside>
 <main>
+ <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="crumb">STAR ☆ / <b id="crumb">داشبورد</b></div></div><div class="top-actions"><div class="pill hide-mobile">✦ امتیاز <strong id="topPoints">۰</strong></div><div class="pill">● <span id="topOnline">آنلاین</span></div><button class="icon-btn" id="soundBtn" title="افکت صوتی">♫</button></div></div>
 
-<section id="home" class="page active">
- <div class="hero">
-  <div class="hero-content">
-   <div class="hero-star">✦</div>
-   <div class="planet-scene">
-    <div class="planet-ring"></div><div class="planet"></div>
-   </div>
-   <h1>STAR GALAXY</h1>
-   <p>به جهان مأموریت‌ها، سیاره‌های اسرارآمیز و گنجینه‌های افسانه‌ای خوش آمدی.</p>
-   <button class="btn primary" onclick="go('challenges')"><span class="panda"></span> ورود به مأموریت‌ها</button>
-   <button class="btn gold" onclick="go('galaxy')">سفر در کهکشان ✦</button>
+ <section class="page active" id="home">
+  <div class="hero"><div class="hero-watermark">STAR</div><div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> سیستم کهکشانی فعال است</div><h1>به جهان <span>STAR ☆</span><br>خوش آمدی</h1><p>اینجا فقط یک انجمن نیست؛ یک جهان زنده از ماموریت‌ها، رقابت‌ها، کشف رازها و ساختن افسانه‌ی خودت است. آماده‌ای نامت را میان ستاره‌ها ثبت کنی؟</p><div class="actions"><button class="btn btn-primary" onclick="go('missions')">شروع ماموریت‌ها ↗</button><button class="btn btn-ghost" onclick="go('shop')">ورود به بازار</button></div></div><div class="hero-art"><div class="planet"><i class="orbit-dot"></i></div></div></div>
+  <div class="stats">
+   <div class="stat"><span class="s-icon">✦</span><small>امتیاز کل</small><strong id="statPoints">۰</strong></div>
+   <div class="stat"><span class="s-icon">◈</span><small>ماموریت‌های انجام‌شده</small><strong id="statDone">۰</strong></div>
+   <div class="stat"><span class="s-icon">♛</span><small>رتبه‌ی فعلی</small><strong id="statRank">—</strong></div>
+   <div class="stat"><span class="s-icon">🔥</span><small>زنجیره‌ی حضور</small><strong id="statStreak">۱ <em>روز</em></strong></div>
   </div>
- </div>
+  <div class="section-head"><div><h2>وضعیت فرمانده</h2><p>مسیر پیشرفت و دستاوردهای تو</p></div><a onclick="go('profile')">نمایش پروفایل ←</a></div>
+  <div class="grid-2"><div class="card"><h3>مسیر ارتقا</h3><div class="muted">سطح <b id="levelText">۱</b> · <span id="nextText">برای سطح بعد تلاش کن</span></div><div class="progress"><span id="levelBar"></span></div><div class="muted" id="levelPoints">۰ از ۱۰۰ XP</div><div class="quest"><div class="quest-icon">🎁</div><div><b>پاداش ورود روزانه</b><small>هر روز یک بار جایزه‌ی حضورت را بگیر</small></div><button class="btn btn-ghost push" id="dailyBtn">دریافت</button></div><div class="quest"><div class="quest-icon">🗝</div><div><b>صندوق رمزآلود</b><small>شاید امشب بخت با تو یار باشد</small></div><button class="btn btn-ghost push" id="chestBtn">باز کردن</button></div></div>
+   <div class="card"><h3>ماموریت‌های سریع</h3><p class="muted">چند قدم تا تبدیل شدن به یک افسانه</p><div class="quest"><div class="quest-icon">⚡</div><div><b>یک ماموریت انجام بده</b><small>امتیاز و تجربه دریافت کن</small></div><span class="push">+۳۰ XP</span></div><div class="quest"><div class="quest-icon">🎯</div><div><b>در بازی روزانه شرکت کن</b><small>شانس خودت را امتحان کن</small></div><span class="push">ویژه</span></div><div class="quest"><div class="quest-icon">🪐</div><div><b>ظاهر سفینه‌ات را ارتقا بده</b><small>در بازار آیتم‌های کمیاب منتظرند</small></div><span class="push">کشف کن</span></div></div></div>
+ </section>
 
- <h2 class="section-title">✦ وضعیت کهکشان</h2>
- <div class="grid">
-  <div class="card stat"><strong id="statChallenges">۰</strong>چالش منتشرشده</div>
-  <div class="card stat"><strong id="statUsers">۰</strong>ستاره‌گرد</div>
-  <div class="card stat"><strong id="statPoints">۰</strong>ستاره جمع‌شده</div>
-  <div class="card stat"><strong id="statAnswers">۰</strong>پاسخ تأییدشده</div>
- </div>
-
- <h2 class="section-title">🚀 مأموریت‌های جدید</h2>
- <div id="homeChallenges" class="grid"></div>
-
- <h2 class="section-title">🌌 بخش‌های کهکشان</h2>
- <div class="grid" id="homeFeatures"></div>
-
- <h2 class="section-title">🏆 قهرمانان کهکشان</h2>
- <div class="panel" id="homeTop"></div>
-</section>
-
-<section id="challenges" class="page">
- <h2 class="section-title">✦ مرکز مأموریت‌ها</h2>
- <div class="row">
-  <div class="panel"><label>فیلتر مأموریت</label>
-   <select id="filterType" onchange="renderChallenges()">
-    <option value="">همه چالش‌ها</option>
-    <option>معمایی</option><option>رمزگشایی</option>
-    <option>خلاقیت</option><option>کارآگاهی</option>
-    <option>مأموریت فضایی</option><option>مسابقه</option>
-    <option>اتاق فرار</option><option>غول آخر</option>
-   </select>
-  </div>
-  <div class="panel"><label>جست‌وجو</label>
-   <input id="searchChallenge" placeholder="نام چالش..." oninput="renderChallenges()">
-  </div>
- </div>
- <div id="challengeList" class="grid"></div>
-</section>
-
-<section id="shop" class="page">
- <h2 class="section-title">💎 فروشگاه سه‌بعدی ستاره‌ای</h2>
- <div class="panel row">
-  <div><div class="muted">موجودی ستاره‌ها</div><strong class="goldtext" id="shopBalance">۰ ★</strong></div>
-  <div><div class="muted">آیتم‌های خریداری‌شده</div><strong id="ownedCount">۰</strong></div>
-  <div><div class="muted">آیتم‌های مجهز شده</div><strong id="equippedCount">۰</strong></div>
- </div>
- <div class="tabs" id="shopTabs">
-  <button class="active" onclick="setShopCategory('all',this)">همه</button>
-  <button onclick="setShopCategory('frames',this)">قاب‌ها</button>
-  <button onclick="setShopCategory('effects',this)">افکت‌ها</button>
-  <button onclick="setShopCategory('titles',this)">عنوان‌ها</button>
-  <button onclick="setShopCategory('planets',this)">سیاره‌ها</button>
-  <button onclick="setShopCategory('themes',this)">تم‌ها</button>
- </div>
- <div class="grid" id="shopGrid"></div>
- <h2 class="section-title">🎒 کوله‌پشتی من</h2>
- <div class="panel" id="inventory"></div>
-</section>
-
-<section id="games" class="page">
- <h2 class="section-title">🎮 سرگرمی‌های کهکشانی</h2>
- <div class="grid">
-  <div class="card"><div class="card-icon">🎁</div><h3>صندوق شانس</h3><p>صندوق روزانه را باز کن.</p><button class="btn gold" onclick="openChest()">باز کردن صندوق</button></div>
-  <div class="card"><div class="card-icon">🌞</div><h3>جایزه روزانه</h3><p>هر روز یک جایزه دریافت کن.</p><button class="btn primary" onclick="dailyReward()">دریافت جایزه</button></div>
-  <div class="card"><div class="card-icon">🔥</div><h3>زنجیره ورود</h3><p>هر روز وارد شو و جایزه‌ات را بیشتر کن.</p><strong id="streakNumber" class="goldtext">۰ روز</strong><button class="btn gold" onclick="claimStreak()">جایزه ورود</button></div>
-  <div class="card"><div class="card-icon">🔐</div><h3>رمز روز</h3><p>رمزی را که مدیر تعیین کرده کشف کن.</p><input id="dailyCodeInput" placeholder="رمز روز"><button class="btn" onclick="checkDailyCode()">ثبت رمز</button></div>
-  <div class="card"><div class="card-icon">🪐</div><h3>سیاره شخصی</h3><p id="planetLevel">سطح سیاره: ۱</p><button class="btn" onclick="upgradePlanet()">ارتقا — ۳۰ ★</button></div>
-  <div class="card"><div class="card-icon">🧠</div><h3>آزمون روز</h3><p id="quizQuestion">آزمون امروز آماده است؟</p><div id="quizOptions"></div></div>
-  <div class="card"><div class="card-icon">🗳</div><h3>نظرسنجی</h3><p id="pollQuestion">نظرسنجی فعالی نیست.</p><div id="pollOptions"></div></div>
-  <div class="card"><div class="card-icon">📅</div><h3>تقویم رویدادها</h3><div id="eventCalendar"></div></div>
-  <div class="card"><div class="card-icon">🎯</div><h3>مأموریت مخفی</h3><div id="secretMission">فعلاً مأموریت مخفی منتشر نشده.</div></div>
- </div>
-</section>
-
-<section id="galaxy" class="page">
- <h2 class="section-title">🌌 نقشه سه‌بعدی کهکشان</h2>
- <p class="muted">برای سفر به هر سیاره روی آن بزن.</p>
- <div class="galaxy-map">
-  <div class="galaxy-orbit"></div><div class="galaxy-core"></div>
-  <button class="galaxy-node node-a" onclick="visitPlanet('جنگل زمردی')">🌿</button>
-  <button class="galaxy-node node-b" onclick="visitPlanet('سیاره کریستال')">💎</button>
-  <button class="galaxy-node node-c" onclick="visitPlanet('ماه طلایی')">🌙</button>
-  <button class="galaxy-node node-d" onclick="visitPlanet('جهان یخی')">❄️</button>
- </div>
- <div class="grid" style="margin-top:16px">
-  <div class="card"><div class="relic">🪐</div><h3>مرکز فرمان کهکشان</h3><p>سیاره مرکزی محل شروع سفر توست.</p></div>
-  <div class="card"><div class="relic">🌀</div><h3>درگاه بین‌جهانی</h3><p>یک مقصد تصادفی انتخاب کن.</p><button class="btn primary" onclick="randomPortal()">سفر تصادفی</button></div>
- </div>
- <div id="planetMessage" class="panel" style="margin-top:15px">هنوز به سیاره‌ای سفر نکرده‌ای.</div>
-</section>
-
-<section id="weekly" class="page">
- <h2 class="section-title">⚡ مأموریت هفتگی</h2>
- <div class="card">
-  <div class="card-icon">🏆</div><h3>چالش بزرگ ستاره‌گرد</h3>
-  <p>سه فعالیت انجام بده و ۵۰ ستاره جایزه بگیر.</p>
-  <div class="quest-progress"><span id="weeklyBar"></span></div>
-  <p id="weeklyStatus" class="muted">پیشرفت: ۰ از ۳</p>
-  <button class="btn gold" onclick="claimWeekly()">دریافت جایزه هفتگی</button>
- </div>
- <h2 class="section-title">🎖 مأموریت‌های ویژه</h2>
- <div class="grid" id="specialQuests"></div>
-</section>
-
-<section id="wheelPage" class="page">
- <h2 class="section-title">🎡 گردونه شانس کهکشانی</h2>
- <div class="panel" style="text-align:center">
-  <div class="wheel" id="wheel">★</div>
-  <p>هر روز یک بار شانس خودت را امتحان کن.</p>
-  <button class="btn primary" onclick="spinWheel()">چرخاندن گردونه</button>
-  <p class="muted" id="wheelResult">منتظر یک جایزه عجیب باش!</p>
- </div>
-</section>
-
-<section id="huntPage" class="page">
- <h2 class="section-title">✨ شکار ستاره‌ها</h2>
- <div class="panel">
-  <p>در مدت کوتاه، ستاره‌هایی که ظاهر می‌شوند را پیدا کن!</p>
-  <div class="row">
-   <div>امتیاز: <b id="huntScore" class="goldtext">۰</b></div>
-   <div>زمان: <b id="huntTime">۲۰</b> ثانیه</div>
-  </div>
-  <div id="starHunt"><span class="muted" style="display:block;text-align:center;padding:90px 5px">برای شروع دکمه را بزن</span></div>
-  <button class="btn primary" onclick="startHunt()">شروع شکار</button>
- </div>
-</section>
-
-<section id="ranking" class="page">
- <h2 class="section-title">🏆 تالار افتخار</h2>
- <div class="panel" id="rankingList"></div>
- <h2 class="section-title">👑 لیگ‌های کهکشانی</h2>
- <div class="grid" id="leagues"></div>
-</section>
-
-<section id="profile" class="page">
- <h2 class="section-title">👤 پروفایل من</h2>
- <div class="panel">
-  <label>نام نمایشی</label><input id="profileName" maxlength="24">
-  <button class="btn primary" onclick="saveProfile()">ذخیره پروفایل</button>
-  <div class="grid" style="margin-top:20px">
-   <div class="card stat"><strong id="profilePoints">۰</strong>ستاره</div>
-   <div class="card stat"><strong id="profileLevel">۱</strong>سطح</div>
-   <div class="card stat"><strong id="profileDone">۰</strong>مأموریت تأییدشده</div>
-   <div class="card stat"><strong id="profilePlanet">۱</strong>سطح سیاره</div>
-  </div>
-  <h3 class="section-title">نشان‌های من</h3><div id="profileBadges" class="grid"></div>
-  <h3 class="section-title">تاریخچه فعالیت</h3><div id="profileHistory"></div>
-  <h3 class="section-title">آیتم‌های مجهز</h3><div id="profileEquipment"></div>
- </div>
-</section>
-
-<section id="admin" class="page">
- <h2 class="section-title">🚀 اتاق فرمان مدیر</h2>
- <div id="adminLogin" class="panel">
-  <p>ورود به پنل مدیریت</p>
-  <label>نام کاربری مدیر</label>
-  <input id="adminName" placeholder="نام کاربری">
-  <button class="btn primary" onclick="adminLogin()">ورود به اتاق فرمان</button>
- </div>
- <div id="adminPanel" class="hidden">
-  <div class="tabs">
-   <button class="active" onclick="adminTab('create',this)">ساخت چالش</button>
-   <button onclick="adminTab('manage',this)">چالش‌ها</button>
-   <button onclick="adminTab('answers',this)">پاسخ‌ها</button>
-   <button onclick="adminTab('members',this)">اعضا</button>
-   <button onclick="adminTab('events',this)">رویدادها</button>
-   <button onclick="adminTab('extras',this)">تنظیمات</button>
-  </div>
-  <div id="tab-create" class="panel">
-   <h3>انتشار مأموریت جدید</h3>
-   <label>عنوان</label><input id="challengeTitle">
-   <label>توضیحات</label><textarea id="challengeDesc"></textarea>
-   <div class="row">
-    <div><label>دسته‌بندی</label>
-     <select id="challengeType">
-      <option>معمایی</option><option>رمزگشایی</option><option>خلاقیت</option>
-      <option>کارآگاهی</option><option>مأموریت فضایی</option><option>مسابقه</option>
-      <option>اتاق فرار</option><option>غول آخر</option>
-     </select>
-    </div>
-    <div><label>امتیاز</label><input id="challengePoints" type="number" min="1" max="1000" value="20"></div>
-   </div>
-   <label>مهلت</label><input id="challengeDeadline" type="date">
-   <label><input id="secretCheck" type="checkbox" style="width:auto;display:inline"> مأموریت مخفی</label>
-   <button class="btn primary" onclick="createChallenge()">انتشار مأموریت</button>
-  </div>
-  <div id="tab-manage" class="panel hidden"><h3>مدیریت چالش‌ها</h3><div id="manageList"></div></div>
-  <div id="tab-answers" class="panel hidden"><h3>بررسی پاسخ اعضا</h3><div id="answerList"></div></div>
-  <div id="tab-members" class="panel hidden"><h3>مدیریت اعضا</h3><div id="memberList"></div></div>
-  <div id="tab-events" class="panel hidden">
-   <h3>ساخت رویداد</h3>
-   <input id="eventTitle" placeholder="عنوان رویداد">
-   <textarea id="eventDesc" placeholder="توضیحات رویداد"></textarea>
-   <button class="btn primary" onclick="createEvent()">انتشار رویداد</button>
-   <div id="eventList"></div><hr>
-   <h3>رمز روز</h3><input id="adminDailyCode" placeholder="رمز امروز">
-   <button class="btn" onclick="saveDailyCode()">ذخیره رمز</button><hr>
-   <h3>نظرسنجی</h3>
-   <input id="pollTitle" placeholder="سؤال">
-   <input id="pollOne" placeholder="گزینه اول">
-   <input id="pollTwo" placeholder="گزینه دوم">
-   <button class="btn" onclick="createPoll()">انتشار نظرسنجی</button><hr>
-   <h3>آزمون روز</h3>
-   <input id="quizTitle" placeholder="سؤال آزمون">
-   <input id="quizOne" placeholder="گزینه اول">
-   <input id="quizTwo" placeholder="گزینه دوم">
-   <label>گزینه درست</label>
-   <select id="quizCorrect"><option value="0">۱</option><option value="1">۲</option></select>
-   <button class="btn" onclick="createQuiz()">انتشار آزمون</button>
-  </div>
-  <div id="tab-extras" class="panel hidden">
-   <h3>تنظیمات فصل</h3><input id="seasonInput" placeholder="نام فصل">
-   <button class="btn" onclick="saveSeason()">ذخیره فصل</button><hr>
-   <h3>جایزه ویژه</h3><input id="bonusPoints" type="number" placeholder="مقدار ستاره">
-   <button class="btn" onclick="giveBonus()">دادن جایزه به همه</button><hr>
-   <h3>خروجی پشتیبان</h3>
-   <button class="btn" onclick="exportData()">دانلود پشتیبان</button>
-   <p class="muted">این نسخه محلی است. برای انتشار عمومی باید ورود امن و دیتابیس آنلاین اضافه شود.</p>
-  </div>
-  <button class="btn red" onclick="adminLogout()">خروج مدیر</button>
- </div>
-</section>
-
+ <section class="page" id="missions"><h1 class="page-title">ماموریت‌های کهکشانی</h1><p class="page-sub">هر ماموریت یک فرصت برای درخشیدن است. پاسخ‌ها برای تایید مدیر ارسال می‌شوند.</p><div class="cards" id="missionList"></div></section>
+ <section class="page" id="shop"><h1 class="page-title">بازار سیاهِ ستاره‌ها</h1><p class="page-sub">تجهیزات کمیاب، ظاهرهای افسانه‌ای و فناوری‌های ناشناخته را با امتیازهایت آزاد کن.</p><div class="pill" style="display:inline-flex;margin-bottom:18px">کیف پول تو: <strong id="shopPoints">۰</strong> ✦</div><div class="shop-grid" id="shopList"></div></section>
+ <section class="page" id="ranking"><h1 class="page-title">تالار قهرمانان</h1><p class="page-sub">نام کسانی که در مدار STAR ☆ بیشتر درخشیده‌اند.</p><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>رده‌بندی اعضا</h3><span class="tag">LIVE RANKING</span></div><table class="table"><thead><tr><th>رتبه</th><th>عضو</th><th>سطح</th><th>امتیاز</th></tr></thead><tbody id="rankRows"></tbody></table></div></section>
+ <section class="page" id="games"><h1 class="page-title">آزمایشگاه شانس</h1><p class="page-sub">بازی کن، کشف کن و جایزه‌های روزانه ببر.</p><div class="grid-2"><div class="card"><h3>چرخ شانس</h3><p class="muted">هر روز یک بار فرصت چرخاندن گردونه داری.</p><div class="wheel-wrap"><div class="wheel" id="wheel"></div><button class="btn btn-primary" id="spinBtn">چرخاندن گردونه</button></div></div><div class="card"><h3>کد روزانه</h3><p class="muted">کد مخفی امروز را وارد کن تا جایزه بگیری. کد نمونه: STAR2026</p><div class="field"><label>کد رمز</label><input id="dailyCode" placeholder="کد را وارد کن"></div><button class="btn btn-primary" id="codeBtn">بررسی کد</button><div class="section-head"><div><h3>ماموریت مخفی</h3><p>یک کار کوچک، یک پاداش غیرمنتظره</p></div></div><button class="btn btn-ghost" id="secretBtn">فعال‌سازی ماموریت مخفی</button></div></div></section>
+ <section class="page" id="profile"><h1 class="page-title">هویت فضایی من</h1><p class="page-sub">پروفایل خودت را بساز و مسیر پیشرفتت را ببین.</p><div class="profile-layout"><div class="card profile-hero"><div class="big-avatar">✦</div><h2 id="profileName">STAR PLAYER</h2><span class="tag" id="profileTitle">کاوشگر تازه‌وارد</span><div class="level-ring" style="margin-top:20px"><div><strong id="profileLevel">۱</strong><div class="muted">LEVEL</div></div></div><div class="muted">امتیاز کل: <b id="profilePoints">۰</b></div></div><div class="card"><h3>ویرایش هویت</h3><div class="field"><label>نام نمایشی</label><input id="nameInput" maxlength="24" placeholder="نامت را وارد کن"></div><div class="field"><label>عنوان پروفایل</label><select id="titleInput"><option>کاوشگر تازه‌وارد</option><option>شکارچی ستاره‌ها</option><option>فرمانده‌ی نئون</option><option>افسانه‌ی کهکشان</option></select></div><button class="btn btn-primary" id="saveProfile">ذخیره تغییرات</button><div class="section-head"><div><h3>دارایی‌های من</h3><p>آیتم‌هایی که از بازار آزاد کرده‌ای</p></div></div><div id="inventory" class="muted">هنوز آیتمی نداری.</div></div></div></section>
+ <section class="page" id="admin"><h1 class="page-title">اتاق فرماندهی مدیر</h1><p class="page-sub">کنترل ماموریت‌ها، اعضا، پاداش‌ها و وضعیت جهان STAR ☆.</p><div class="stats"><div class="stat"><small>ماموریت‌های فعال</small><strong id="adminMissions">۰</strong></div><div class="stat"><small>در انتظار بررسی</small><strong id="adminPending">۰</strong></div><div class="stat"><small>اعضا در این مرورگر</small><strong id="adminMembers">۱</strong></div><div class="stat"><small>امتیازهای توزیع‌شده</small><strong id="adminDistributed">۰</strong></div></div><div class="section-head"><div><h2>کنسول عملیات</h2><p>ابزارهای مدیریت جامعه</p></div></div><div class="admin-grid"><div class="card admin-tile" onclick="openAdminForm('mission')"><span class="s-icon">＋</span><h3>ساخت ماموریت</h3><p class="muted">ماموریت تازه با جایزه‌ی اختصاصی تعریف کن.</p></div><div class="card admin-tile" onclick="renderPending()"><span class="s-icon">⌛</span><h3>بررسی پاسخ‌ها</h3><p class="muted">پاسخ اعضا را تایید یا رد کن.</p></div><div class="card admin-tile" onclick="openAdminForm('reward')"><span class="s-icon">✧</span><h3>هدیه‌ی ویژه</h3><p class="muted">به عضو منتخب امتیاز هدیه بده.</p></div><div class="card admin-tile" onclick="exportData()"><span class="s-icon">⇩</span><h3>پشتیبان‌گیری</h3><p class="muted">خروجی اطلاعات ذخیره‌شده را بگیر.</p></div><div class="card admin-tile" onclick="resetData()"><span class="s-icon">⟳</span><h3>بازنشانی محلی</h3><p class="muted">اطلاعات این مرورگر را پاک کن.</p></div><div class="card admin-tile" onclick="showToast('اتاق مدیریت در حالت محلی فعال است.')"><span class="s-icon">⌘</span><h3>وضعیت سیستم</h3><p class="muted">بررسی وضعیت ذخیره‌سازی محلی.</p></div></div><div class="section-head"><div><h2>صف بررسی ماموریت‌ها</h2><p>درخواست‌های ارسال‌شده توسط کاربران</p></div></div><div class="card" id="pendingBox"><div class="empty">درخواستی برای بررسی وجود ندارد.</div></div></section>
 </main>
-
-<div class="modal-bg" id="modal">
- <div class="modal">
-  <h2 id="modalTitle">جزئیات</h2>
-  <div id="modalContent"></div>
-  <button class="btn" onclick="closeModal()">بستن</button>
- </div>
 </div>
-<div id="toast"></div>
-<footer>STAR ☆ — A New Galaxy Awaits You</footer>
-
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">پنجره</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);
-const read=(k,d)=>{
- try{return JSON.parse(localStorage.getItem('star_'+k))??d}
- catch{return d}
-};
-const write=(k,v)=>localStorage.setItem('star_'+k,JSON.stringify(v));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const panda=()=>'<span class="panda" aria-label="پاندا"></span>';
-
-let challenges=read('challenges',[]);
-let users=read('users',[]);
-let answers=read('answers',[]);
-let events=read('events',[]);
-let history=read('history',[]);
-let poll=read('poll',null);
-let quiz=read('quiz',null);
-let votes=read('votes',[]);
-let code=read('code','');
-let season=read('season','فصل اول');
-let current=localStorage.getItem('star_current')||'';
-let admin=false;
-let shopCategory='all';
-
+const today=()=>new Date().toISOString().slice(0,10);
+const ADMIN='mari_1';
+const STORE='star_nebula_v3';
+const defaultState={
+ user:{name:'STAR PLAYER',title:'کاوشگر تازه‌وارد',points:120,done:0,streak:1,lastDaily:'',lastSpin:'',inventory:[],level:1},
+ members:[{name:'mari_1',points:950,level:5},{name:'NOVA_7',points:720,level:4},{name:'LUNA',points:560,level:3},{name:'STAR PLAYER',points:120,level:1}],
+ missions:[
+  {id:1,title:'پیام از اعماق نئون',desc:'یک ایده‌ی خلاقانه برای بهتر شدن جامعه STAR ☆ بنویس.',reward:45,icon:'📡',type:'خلاقیت',active:true},
+  {id:2,title:'شکارچی ستاره‌ها',desc:'یک حقیقت جالب و کوتاه درباره‌ی فضا پیدا کن و به اشتراک بگذار.',reward:35,icon:'🌌',type:'دانستنی',active:true},
+  {id:3,title:'رمزگشای مدار',desc:'یک معمای کوتاه طراحی کن تا بقیه اعضا حل کنند.',reward:60,icon:'🔐',type:'معما',active:true}
+ ],
+ submissions:[],owned:[],claimedChest:'',claimedSecret:'',codeClaimed:'',poll:{},events:[]
+};
+let state=load();
+function load(){try{return {...structuredClone(defaultState),...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){return structuredClone(defaultState)}}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));renderAll()}
+function showToast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.classList.remove('show'),2800)}
+function levelFor(p){return Math.max(1,Math.floor(p/100)+1)}
+function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#crumb').textContent=({home:'داشبورد',missions:'ماموریت‌ها',shop:'بازار کهکشانی',ranking:'تالار قهرمانان',games:'آزمایشگاه شانس',profile:'پروفایل من',admin:'اتاق مدیریت'})[page]||page;$('#sidebar').classList.remove('open');if(page==='admin'&&!isAdmin()){showToast('این بخش مخصوص مدیر است. نام کاربری مدیر: mari_1');go('home');return}if(page==='admin')renderPending()}
+function isAdmin(){return state.user.name.trim().toLowerCase()===ADMIN}
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#soundBtn').onclick=()=>showToast('افکت صوتی در این نسخه خاموش است.');
+function renderAll(){
+ state.user.level=levelFor(state.user.points);
+ $('#topPoints').textContent=fa(state.user.points);$('#statPoints').textContent=fa(state.user.points);$('#shopPoints').textContent=fa(state.user.points);$('#profilePoints').textContent=fa(state.user.points);
+ $('#sideName').textContent=state.user.name;$('#sideLevel').textContent='سطح '+fa(state.user.level)+' · '+state.user.title;
+ $('#profileName').textContent=state.user.name;$('#profileTitle').textContent=state.user.title;$('#profileLevel').textContent=fa(state.user.level);
+ $('#statDone').textContent=fa(state.user.done);$('#statStreak').innerHTML=fa(state.user.streak)+' <em>روز</em>';
+ $('#levelText').textContent=fa(state.user.level);let into=state.user.points%100;$('#levelBar').style.width=into+'%';$('#levelPoints').textContent=fa(into)+' از ۱۰۰ XP';$('#nextText').textContent=fa(100-into)+' XP تا سطح بعد';
+ $('#adminMissions').textContent=fa(state.missions.filter(m=>m.active).length);$('#adminPending').textContent=fa(state.submissions.filter(s=>s.status==='pending').length);$('#adminMembers').textContent=fa(state.members.length);$('#adminDistributed').textContent=fa(state.members.reduce((a,m)=>a+m.points,0));
+ $('#dailyBtn').disabled=state.user.lastDaily===today();$('#dailyBtn').textContent=state.user.lastDaily===today()?'دریافت شد':'دریافت';
+ renderMissions();renderShop();renderRanks();renderInventory();
+ $('#statRank').textContent=fa([...state.members].sort((a,b)=>b.points-a.points).findIndex(m=>m.name===state.user.name)+1);
+}
+function renderMissions(){
+ let list=$('#missionList');let active=state.missions.filter(m=>m.active);
+ list.innerHTML=active.length?active.map(m=>`<article class="card challenge-card"><div class="challenge-cover">${safe(m.icon||'✦')}</div><div class="challenge-body"><span class="tag">${safe(m.type||'ماموریت')}</span><h3>${safe(m.title)}</h3><p class="muted">${safe(m.desc)}</p><div class="challenge-meta"><span>پاداش: ✦ ${fa(m.reward)}</span><span>STAR QUEST</span></div><button class="btn btn-primary" style="width:100%" onclick="submitMission(${m.id})">ارسال پاسخ</button></div></article>`).join(''):'<div class="empty">فعلاً ماموریتی فعال نیست.</div>';
+}
+function submitMission(id){let m=state.missions.find(x=>x.id===id);openModal('ارسال پاسخ ماموریت',`<p class="muted">${safe(m.title)}</p><div class="field"><label>پاسخ یا توضیحت</label><textarea id="answerText" placeholder="اینجا بنویس..."></textarea></div><button class="btn btn-primary" onclick="sendAnswer(${id})">ارسال برای بررسی</button>`)}
+function sendAnswer(id){let answer=$('#answerText').value.trim();if(answer.length<3){showToast('پاسخت را کامل‌تر بنویس.');return}state.submissions.push({id:Date.now(),mission:id,user:state.user.name,answer,status:'pending',reward:state.missions.find(m=>m.id===id)?.reward||0});save();closeModal();showToast('پاسخ برای مدیر ارسال شد.')}
 const products=[
- {id:'f1',name:'قاب جنگل نئونی',cat:'frames',price:35,icon:'🟩',rarity:'common',desc:'قاب سبز درخشان'},
- {id:'f2',name:'قاب طلایی سلطنتی',cat:'frames',price:110,icon:'👑',rarity:'legendary',desc:'قاب ستاره‌های برتر'},
- {id:'f3',name:'قاب کریستالی',cat:'frames',price:70,icon:'💎',rarity:'epic',desc:'قاب کریستالی'},
- {id:'f4',name:'قاب فضایی',cat:'frames',price:55,icon:'🌌',rarity:'rare',desc:'قاب کاوشگران'},
- {id:'e1',name:'رد نور سبز',cat:'effects',price:65,icon:'✨',rarity:'rare',desc:'افکت درخشان'},
- {id:'e2',name:'انفجار ستاره‌ای',cat:'effects',price:130,icon:'💫',rarity:'legendary',desc:'افکت ویژه ورود'},
- {id:'e3',name:'هاله کهکشانی',cat:'effects',price:95,icon:'🌠',rarity:'epic',desc:'هاله نورانی'},
- {id:'t1',name:'عنوان ستاره‌شناس',cat:'titles',price:40,icon:'🔭',rarity:'common',desc:'عنوان اختصاصی'},
- {id:'t2',name:'عنوان فرمانده',cat:'titles',price:100,icon:'🛡️',rarity:'epic',desc:'عنوان ویژه'},
- {id:'t3',name:'عنوان افسانه',cat:'titles',price:160,icon:'🏆',rarity:'legendary',desc:'عنوان کمیاب'},
- {id:'p1',name:'سیاره زمردی',cat:'planets',price:80,icon:'🪐',rarity:'rare',desc:'سیاره زمردی'},
- {id:'p2',name:'سیاره کریستالی',cat:'planets',price:145,icon:'🔮',rarity:'epic',desc:'سیاره کریستالی'},
- {id:'p3',name:'سیاره طلایی',cat:'planets',price:200,icon:'🌟',rarity:'legendary',desc:'سیاره افسانه‌ای'},
- {id:'th1',name:'تم بنفش نئونی',cat:'themes',price:60,icon:'🟣',rarity:'rare',desc:'رنگ‌بندی بنفش'},
- {id:'th2',name:'تم طلایی',cat:'themes',price:90,icon:'🟡',rarity:'epic',desc:'تم طلایی'},
- {id:'th3',name:'تم یخی',cat:'themes',price:85,icon:'❄️',rarity:'epic',desc:'تم آبی یخی'}
+ {id:'frame1',name:'قاب پلاسما',desc:'هاله‌ی سبز الکتریکی دور هویتت',price:90,icon:'🟢',kind:'قاب'},
+ {id:'title1',name:'عنوان: شبح نئون',desc:'عنوان کمیاب برای پروفایل',price:130,icon:'👾',kind:'عنوان'},
+ {id:'planet1',name:'سیاره‌ی زمردین',desc:'خانه‌ای در مدارهای ناشناخته',price:180,icon:'🪐',kind:'سیاره'},
+ {id:'effect1',name:'رد نور ستاره',desc:'افکت درخشان ورود به جهان',price:110,icon:'✨',kind:'افکت'},
+ {id:'theme1',name:'پوسته‌ی طلایی',desc:'رنگ‌بندی طلایی برای رابط',price:160,icon:'🌟',kind:'پوسته'},
+ {id:'badge1',name:'نشان فرمانده',desc:'نشان ویژه‌ی کاوشگران برتر',price:250,icon:'🏆',kind:'نشان'},
+ {id:'pet1',name:'هولوگرام پاندای پیکسلی',desc:'همراه کوچک کنار نام کاربری',price:200,icon:'🐼',kind:'همراه'},
+ {id:'ship1',name:'ناوگان سایه',desc:'طرح سفینه‌ی اختصاصی',price:300,icon:'🚀',kind:'سفینه'},
+ {id:'crystal1',name:'کریستال آذرخش',desc:'سنگ انرژی کمیاب',price:75,icon:'💎',kind:'کریستال'}
 ];
-
-function notify(msg){
- $('toast').textContent=msg;
- $('toast').style.display='block';
- clearTimeout(notify.timer);
- notify.timer=setTimeout(()=>$('toast').style.display='none',2600);
-}
-function save(){
- write('challenges',challenges);write('users',users);
- write('answers',answers);write('events',events);
- write('history',history);write('poll',poll);
- write('quiz',quiz);write('votes',votes);
- write('code',code);write('season',season);
-}
-function getUser(name){return users.find(u=>u.name===name)}
-function ensureUser(name){
- let u=getUser(name);
- if(!u){
-  u={name,points:0,done:0,level:1,planet:1,bought:[],equipped:{},badges:[],joined:Date.now()};
-  users.push(u);save();
- }
- return u;
-}
-function loginUser(){
- if(current)return true;
- let n=prompt('نام کاربری خود را انتخاب کن:');
- if(!n||!n.trim())return false;
- current=n.trim().slice(0,24);
- ensureUser(current);
- localStorage.setItem('star_current',current);
- render();return true;
-}
-function go(id){
- if(['profile','shop','games','weekly','wheelPage','huntPage','galaxy'].includes(id)&&!loginUser())return;
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- render();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function addHistory(text,name=current){
- history.unshift({user:name,text,date:new Date().toLocaleString('fa-IR')});
- history=history.slice(0,300);save();
-}
-function levelFor(points){return Math.floor(points/100)+1}
-function saveProfile(){
- let n=$('profileName').value.trim();
- if(!n)return notify('نام را وارد کن.');
- if(users.some(u=>u.name===n&&u.name!==current))return notify('این نام قبلاً استفاده شده.');
- let u=getUser(current),old=current;
- u.name=n;
- answers.forEach(a=>{if(a.user===old)a.user=n});
- history.forEach(h=>{if(h.user===old)h.user=n});
- current=n;localStorage.setItem('star_current',n);
- save();render();notify('پروفایل ذخیره شد.');
-}
-function challengeCard(c){
- let sent=current&&answers.some(a=>a.challenge===c.id&&a.user===current);
- return `<article class="card">
- <span class="tag">${esc(c.type)}</span>
- ${c.secret?'<span class="badge">مخفی</span>':''}
- <h3>✦ ${esc(c.title)}</h3><p>${esc(c.desc)}</p>
- <div class="row"><span class="goldtext">★ ${fa(c.points)} امتیاز</span>
- <span class="muted">${c.deadline?'مهلت: '+esc(c.deadline):'بدون مهلت'}</span></div>
- <div style="margin-top:12px">
- ${sent?'<span class="badge">✓ پاسخ ارسال شده</span>':
- `<button class="btn primary" onclick="submitAnswer(${c.id})">${panda()} ثبت پاسخ</button>`}
- </div></article>`;
-}
-function createChallenge(){
- let title=$('challengeTitle').value.trim();
- let desc=$('challengeDesc').value.trim();
- let points=Number($('challengePoints').value);
- if(!title||!desc)return notify('عنوان و توضیحات را کامل کن.');
- if(!Number.isInteger(points)||points<1||points>1000)return notify('امتیاز نامعتبر است.');
- challenges.unshift({
-  id:Date.now(),title,desc,points,type:$('challengeType').value,
-  deadline:$('challengeDeadline').value,active:true,
-  secret:$('secretCheck').checked,created:Date.now()
- });
- save();$('challengeTitle').value='';$('challengeDesc').value='';
- $('challengePoints').value=20;$('secretCheck').checked=false;
- render();notify('مأموریت منتشر شد!');
-}
-function submitAnswer(id){
- if(!loginUser())return;
- let c=challenges.find(x=>x.id===id);
- if(!c||!c.active)return notify('این مأموریت فعال نیست.');
- if(answers.some(a=>a.challenge===id&&a.user===current))return notify('قبلاً پاسخ فرستادی.');
- let answer=prompt('پاسخ یا توضیحات انجام مأموریت را بنویس:');
- if(!answer||!answer.trim())return;
- answers.unshift({id:Date.now(),challenge:id,user:current,text:answer.trim(),status:'pending',date:new Date().toLocaleString('fa-IR')});
- addHistory('ارسال پاسخ: '+c.title);save();render();
- notify('پاسخ برای بررسی مدیر ارسال شد.');
-}
-function renderChallenges(){
- let filter=$('filterType')?.value||'';
- let search=($('searchChallenge')?.value||'').trim().toLowerCase();
- let list=challenges.filter(c=>c.active&&!c.secret);
- list=list.filter(c=>(!filter||c.type===filter)&&(!search||c.title.toLowerCase().includes(search)));
- $('challengeList').innerHTML=list.map(challengeCard).join('')||'<div class="card">چالشی پیدا نشد.</div>';
- $('homeChallenges').innerHTML=challenges.filter(c=>c.active&&!c.secret).slice(0,3).map(challengeCard).join('')||'<div class="card">هنوز مأموریتی منتشر نشده است.</div>';
- let secret=challenges.find(c=>c.active&&c.secret);
- $('secretMission').textContent=secret?'یک مأموریت مخفی منتشر شده؛ برای دریافت جزئیات به مدیر مراجعه کن.':'فعلاً مأموریت مخفی منتشر نشده.';
-}
-function renderRanking(){
- let sorted=[...users].sort((a,b)=>b.points-a.points);
- $('rankingList').innerHTML=sorted.map((u,i)=>`
- <div class="line"><span>${['🥇','🥈','🥉'][i]||'★'} ${panda()} ${esc(u.name)}</span>
- <span>سطح ${fa(levelFor(u.points))} — <b class="goldtext">${fa(u.points)} ★</b></span></div>`).join('')||'هنوز عضوی وجود ندارد.';
- $('homeTop').innerHTML=sorted.slice(0,5).map((u,i)=>`<div class="line">${['🥇','🥈','🥉','✦','✦'][i]} ${panda()} ${esc(u.name)} <b class="goldtext">${fa(u.points)} ★</b></div>`).join('')||'هنوز قهرمانی ثبت نشده.';
- let tiers=[['🥉','برنزی',0],['🥈','نقره‌ای',200],['🥇','طلایی',500],['💎','الماسی',1000],['👑','افسانه‌ای',2000]];
- $('leagues').innerHTML=tiers.map(t=>`<div class="card"><h3>${t[0]} لیگ ${t[1]}</h3><p>از ${fa(t[2])} ستاره</p></div>`).join('');
-}
-function renderProfile(){
- if(!current)return;
- let u=getUser(current);if(!u)return;
- $('profileName').value=current;
- $('profilePoints').textContent=fa(u.points);
- $('profileLevel').textContent=fa(levelFor(u.points));
- $('profileDone').textContent=fa(u.done);
- $('profilePlanet').textContent=fa(u.planet||1);
- $('profileBadges').innerHTML=u.badges.length?u.badges.map(b=>`<div class="card">🏅 ${esc(b)}</div>`).join(''):'<p class="muted">هنوز نشانی دریافت نکردی.</p>';
- $('profileHistory').innerHTML=history.filter(h=>h.user===current).slice(0,20).map(h=>`<div class="line">${esc(h.text)} <span class="muted">${esc(h.date)}</span></div>`).join('')||'<p class="muted">هنوز فعالیتی ثبت نشده.</p>';
- $('profileEquipment').innerHTML=Object.entries(u.equipped||{}).map(([k,v])=>`<div class="line">${esc(k)}: ${esc(v)}</div>`).join('')||'هنوز آیتمی مجهز نشده.';
-}
-function setShopCategory(cat,btn){
- shopCategory=cat;
- document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');renderShop();
-}
-function renderShop(){
- if(!current)return;
- let u=getUser(current);if(!u)return;
- $('shopBalance').textContent=fa(u.points)+' ★';
- $('ownedCount').textContent=fa(u.bought.length);
- $('equippedCount').textContent=fa(Object.keys(u.equipped||{}).length);
- let list=products.filter(p=>shopCategory==='all'||p.cat===shopCategory);
- $('shopGrid').innerHTML=list.map(p=>{
-  let owned=u.bought.includes(p.id);
-  let equipped=Object.values(u.equipped||{}).includes(p.id);
-  return `<div class="card shop-card rarity-${p.rarity}">
-   <div class="shop-art"><span>${p.icon}</span></div>
-   <span class="tag">${p.rarity==='legendary'?'افسانه‌ای':p.rarity==='epic'?'حماسی':p.rarity==='rare'?'کمیاب':'معمولی'}</span>
-   <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-   <div class="buyline row"><b class="goldtext">${fa(p.price)} ★</b>
-   ${owned?`<button class="btn small ${equipped?'gold':''}" onclick="equipItem('${p.id}')">${equipped?'مجهز شده':'استفاده'}</button>`:
-   `<button class="btn primary small" onclick="buyItem('${p.id}')">خرید</button>`}
-   </div></div>`;
- }).join('');
- renderInventory();
-}
-function buyItem(id){
- let u=getUser(current),p=products.find(x=>x.id===id);
- if(!u||!p)return;
- if(u.bought.includes(id))return notify('این آیتم را داری.');
- if(u.points<p.price)return notify('ستاره کافی نداری.');
- u.points-=p.price;u.bought.push(id);
- addHistory('خرید '+p.name);save();render();
- notify('آیتم به کوله‌پشتی اضافه شد!');
-}
-function equipItem(id){
- let u=getUser(current),p=products.find(x=>x.id===id);
- if(!u||!p||!u.bought.includes(id))return;
- u.equipped[p.cat]=id;save();render();
- notify('آیتم مجهز شد!');
-}
-function renderInventory(){
- let u=getUser(current);
- $('inventory').innerHTML=u.bought.length?u.bought.map(id=>{
-  let p=products.find(x=>x.id===id);if(!p)return '';
-  let on=u.equipped[p.cat]===id;
-  return `<div class="line"><span>${p.icon} ${esc(p.name)}</span><button class="btn small" onclick="equipItem('${id}')">${on?'فعال':'استفاده'}</button></div>`;
- }).join(''):'هنوز آیتمی نخریدی.';
-}
-function dailyReward(){
- if(!loginUser())return;
- let key='daily_'+current,day=new Date().toDateString();
- if(localStorage.getItem('star_'+key)===day)return notify('جایزه امروز را قبلاً گرفتی.');
- getUser(current).points+=10;
- localStorage.setItem('star_'+key,day);
- addHistory('جایزه روزانه +۱۰');save();render();notify('۱۰ ستاره دریافت کردی!');
-}
-function openChest(){
- if(!loginUser())return;
- let key='chest_'+current,day=new Date().toDateString();
- if(localStorage.getItem('star_'+key)===day)return notify('صندوق امروز را باز کردی.');
- let reward=[5,10,15,20,30,50,75][Math.floor(Math.random()*7)];
- getUser(current).points+=reward;
- localStorage.setItem('star_'+key,day);
- addHistory('صندوق شانس +'+reward);save();render();
- notify('جایزه صندوق: '+fa(reward)+' ستاره!');
-}
-function checkDailyCode(){
- if(!loginUser())return;
- if(!code)return notify('مدیر هنوز رمزی تعیین نکرده.');
- if($('dailyCodeInput').value.trim()!==code)return notify('رمز اشتباه است.');
- getUser(current).points+=15;
- addHistory('حل رمز روز +۱۵');code='';save();render();
- notify('رمز درست بود! ۱۵ ستاره دریافت کردی.');
-}
-function upgradePlanet(){
- if(!loginUser())return;
- let u=getUser(current);
- if(u.points<30)return notify('برای ارتقا ۳۰ ستاره لازم داری.');
- u.points-=30;u.planet=(u.planet||1)+1;
- addHistory('ارتقای سیاره به سطح '+u.planet);save();render();
- notify('سیاره‌ات ارتقا پیدا کرد!');
-}
-function createEvent(){
- let title=$('eventTitle').value.trim(),desc=$('eventDesc').value.trim();
- if(!title)return notify('عنوان رویداد لازم است.');
- events.unshift({id:Date.now(),title,desc});
- $('eventTitle').value='';$('eventDesc').value='';
- save();render();notify('رویداد منتشر شد.');
-}
-function saveDailyCode(){
- code=$('adminDailyCode').value.trim();save();notify('رمز روز ذخیره شد.');
-}
-function createPoll(){
- let title=$('pollTitle').value.trim(),a=$('pollOne').value.trim(),b=$('pollTwo').value.trim();
- if(!title||!a||!b)return notify('سؤال و دو گزینه را کامل کن.');
- poll={title,options:[a,b]};votes=[];save();render();notify('نظرسنجی منتشر شد.');
-}
-function castVote(i){
- if(!loginUser())return;
- let voterList=read('voters_'+poll.title,[]);
- if(voterList.includes(current))return notify('قبلاً رأی دادی.');
- voterList.push(current);write('voters_'+poll.title,voterList);
- votes[i]=(votes[i]||0)+1;write('votes',votes);
- notify('رأی ثبت شد.');
-}
-function createQuiz(){
- let title=$('quizTitle').value.trim(),a=$('quizOne').value.trim(),b=$('quizTwo').value.trim();
- if(!title||!a||!b)return notify('سؤال و گزینه‌ها را وارد کن.');
- quiz={title,options:[a,b],correct:Number($('quizCorrect').value)};
- save();render();notify('آزمون منتشر شد.');
-}
-function answerQuiz(i){
- if(!loginUser())return;
- let key='quiz_'+current+'_'+(quiz?.title||'');
- if(!quiz||localStorage.getItem('star_'+key))return notify('قبلاً در این آزمون شرکت کردی.');
- localStorage.setItem('star_'+key,'1');
- if(i===quiz.correct){getUser(current).points+=10;notify('آفرین! ۱۰ ستاره گرفتی.');}
- else notify('پاسخ درست نبود؛ موفق باشی!');
- addHistory('شرکت در آزمون روز');save();render();
-}
-function renderGames(){
- if(current){
-  $('planetLevel').textContent='سطح سیاره: '+fa(getUser(current)?.planet||1);
-  $('streakNumber').textContent=fa(getStreak().count)+' روز';
- }
- $('eventCalendar').innerHTML=events.map(e=>`<div class="line">${esc(e.title)}</div>`).join('')||'رویدادی وجود ندارد.';
- if(poll){
-  $('pollQuestion').textContent=poll.title;
-  $('pollOptions').innerHTML=poll.options.map((o,i)=>`<button class="btn small" onclick="castVote(${i})">${esc(o)}</button>`).join(' ');
- }else{$('pollQuestion').textContent='نظرسنجی فعالی نیست.';$('pollOptions').innerHTML=''}
- if(quiz){
-  $('quizQuestion').textContent=quiz.title;
-  $('quizOptions').innerHTML=quiz.options.map((o,i)=>`<button class="btn small" onclick="answerQuiz(${i})">${esc(o)}</button>`).join(' ');
- }else{$('quizQuestion').textContent='آزمون جدیدی منتشر نشده.';$('quizOptions').innerHTML=''}
-}
-function adminLogin(){
- if($('adminName').value.trim()!=='mari_1')return notify('نام کاربری مدیر اشتباه است.');
- admin=true;$('adminLogin').classList.add('hidden');
- $('adminPanel').classList.remove('hidden');render();notify('به اتاق فرمان خوش آمدی.');
-}
-function adminLogout(){
- admin=false;$('adminPanel').classList.add('hidden');
- $('adminLogin').classList.remove('hidden');
-}
-function adminTab(name,btn){
- ['create','manage','answers','members','events','extras'].forEach(x=>$('tab-'+x).classList.add('hidden'));
- $('tab-'+name).classList.remove('hidden');
- document.querySelectorAll('#adminPanel .tabs button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
-}
-function approveAnswer(id){
- let a=answers.find(x=>x.id===id);
- if(!a||a.status!=='pending')return;
- let u=getUser(a.user),c=challenges.find(x=>x.id===a.challenge);
- if(!u)return;
- a.status='approved';u.points+=c?.points||0;u.done++;
- u.level=levelFor(u.points);
- if(u.done===1&&!u.badges.includes('اولین مأموریت'))u.badges.push('اولین مأموریت');
- if(u.done>=5&&!u.badges.includes('ستاره فعال'))u.badges.push('ستاره فعال');
- if(u.done>=10&&!u.badges.includes('استاد مأموریت'))u.badges.push('استاد مأموریت');
- addHistory('پاسخ تأیید شد: '+(c?.title||''),u.name);
- save();weeklyProgress();render();notify('پاسخ تأیید شد و امتیاز اضافه شد!');
-}
-function rejectAnswer(id){
- let a=answers.find(x=>x.id===id);
- if(!a)return;a.status='rejected';save();render();notify('پاسخ رد شد.');
-}
-function toggleChallenge(id){
- let c=challenges.find(x=>x.id===id);if(!c)return;
- c.active=!c.active;save();render();
-}
-function deleteChallenge(id){
- if(!confirm('این چالش حذف شود؟'))return;
- challenges=challenges.filter(c=>c.id!==id);save();render();notify('چالش حذف شد.');
-}
-function giveBonus(){
- let amount=Number($('bonusPoints').value);
- if(!Number.isInteger(amount)||amount<1||amount>1000)return notify('مقدار نامعتبر است.');
- users.forEach(u=>u.points+=amount);
- save();render();notify('جایزه به همه اعضا اضافه شد.');
-}
-function saveSeason(){
- season=$('seasonInput').value.trim()||season;
- write('season',season);notify('نام فصل ذخیره شد.');
-}
-function exportData(){
- let data={challenges,users,answers,events,history,poll,quiz,votes,season};
- let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='star-backup.json';a.click();URL.revokeObjectURL(a.href);
-}
-function renderAdmin(){
- if(!admin)return;
- $('manageList').innerHTML=challenges.map(c=>`
- <div class="line"><span>${esc(c.title)} — ${fa(c.points)} ★</span>
- <span><button class="btn small" onclick="toggleChallenge(${c.id})">${c.active?'غیرفعال':'فعال'}</button>
- <button class="btn red small" onclick="deleteChallenge(${c.id})">حذف</button></span></div>`).join('')||'چالشی وجود ندارد.';
- $('answerList').innerHTML=answers.map(a=>{
- let c=challenges.find(x=>x.id===a.challenge);
- return `<div class="card" style="margin:10px 0">
- <b>${panda()} ${esc(a.user)}</b><p>${esc(c?.title||'چالش حذف‌شده')}</p>
- <p>${esc(a.text)}</p><span class="muted">${esc(a.date)}</span>
- <p class="badge">${a.status==='pending'?'در انتظار بررسی':a.status==='approved'?'تأییدشده':'ردشده'}</p>
- ${a.status==='pending'?`<button class="btn primary" onclick="approveAnswer(${a.id})">تأیید و امتیازدهی</button>
- <button class="btn red" onclick="rejectAnswer(${a.id})">رد پاسخ</button>`:''}</div>`;
- }).join('')||'پاسخی ثبت نشده است.';
- $('memberList').innerHTML=users.map(u=>`
- <div class="line"><span>${panda()} ${esc(u.name)}</span>
- <span>${fa(u.points)} ★ — سطح ${fa(levelFor(u.points))}</span></div>`).join('')||'عضوی نیست.';
- $('eventList').innerHTML=events.map(e=>`<div class="line">${esc(e.title)} — ${esc(e.desc)}</div>`).join('');
-}
-function renderHomeFeatures(){
- let f=[
- ['🛍','فروشگاه','خرید آیتم‌های کمیاب','shop'],
- ['🎮','بازی‌ها','صندوق، جایزه و رمز روز','games'],
- ['🏆','لیگ‌ها','رقابت و رتبه‌بندی','ranking'],
- ['🪐','سیاره‌ها','ارتقای سیاره شخصی','galaxy'],
- ['🎯','مأموریت‌ها','چالش‌های جدید','challenges'],
- ['🌌','نقشه کهکشان','سفر به جهان‌های تازه','galaxy'],
- ['🎡','گردونه شانس','جایزه روزانه','wheelPage'],
- ['✨','شکار ستاره','بازی سرعتی','huntPage']
- ];
- $('homeFeatures').innerHTML=f.map(x=>`<div class="card" onclick="go('${x[3]}')" style="cursor:pointer"><div class="card-icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><button class="btn small">ورود</button></div>`).join('');
-}
-
-/* Galaxy */
-function visitPlanet(name){
- if(!loginUser())return;
- $('planetMessage').innerHTML=`<div class="row"><div class="relic">🪐</div><div><h3>${esc(name)}</h3><p>به این جهان اسرارآمیز خوش آمدی.</p><span class="float-label">منطقه کشف‌شده</span></div></div>`;
- addHistory('سفر به '+name);weeklyProgress();
- notify('به '+name+' سفر کردی!');
-}
-function randomPortal(){
- const places=['جنگل زمردی','سیاره کریستال','ماه طلایی','جهان یخی'];
- visitPlanet(places[Math.floor(Math.random()*places.length)]);
-}
-
-/* Weekly mission */
-function weeklyKey(){
- const d=new Date(),first=new Date(d.getFullYear(),0,1);
- return d.getFullYear()+'_'+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);
-}
-function weeklyData(){
- return read('weekly_'+(current||'guest')+'_'+weeklyKey(),{count:0,claimed:false});
-}
-function updateWeekly(){
- if(!current)return;
- const w=weeklyData();
- $('weeklyBar').style.width=Math.min(100,w.count/3*100)+'%';
- $('weeklyStatus').textContent='پیشرفت: '+fa(w.count)+' از ۳';
- $('specialQuests').innerHTML=`
- <div class="card"><div class="relic">🔍</div><h3>کاوشگر</h3><p>یک سیاره را کشف کن.</p></div>
- <div class="card"><div class="relic">🎁</div><h3>شکارچی گنج</h3><p>صندوق روزانه را باز کن.</p></div>
- <div class="card"><div class="relic">🚀</div><h3>ستاره‌گرد</h3><p>یک مأموریت انجام بده.</p></div>`;
-}
-function weeklyProgress(){
- if(!current)return;
- let w=weeklyData();
- if(w.count<3&&!w.claimed){
-  w.count++;
-  write('weekly_'+current+'_'+weeklyKey(),w);
-  updateWeekly();
- }
-}
-function claimWeekly(){
- if(!loginUser())return;
- let w=weeklyData();
- if(w.count<3)return notify('هنوز مأموریت هفتگی کامل نشده.');
- if(w.claimed)return notify('جایزه هفتگی را قبلاً گرفتی.');
- w.claimed=true;getUser(current).points+=50;
- write('weekly_'+current+'_'+weeklyKey(),w);
- addHistory('جایزه مأموریت هفتگی +۵۰');
- save();render();updateWeekly();notify('۵۰ ستاره جایزه گرفتی!');
-}
-
-/* Wheel */
-function spinWheel(){
- if(!loginUser())return;
- const key='wheel_'+current,day=new Date().toDateString();
- if(localStorage.getItem('star_'+key)===day)return notify('امروز گردونه را چرخانده‌ای.');
- const wheel=$('wheel');
- const reward=[5,10,15,20,30,40,50,75][Math.floor(Math.random()*8)];
- wheel.style.transform='rotate('+(1440+Math.random()*720)+'deg)';
- $('wheelResult').textContent='جایزه در حال مشخص شدن است...';
- setTimeout(()=>{
-  getUser(current).points+=reward;
-  localStorage.setItem('star_'+key,day);
-  addHistory('جایزه گردونه +'+reward);
-  save();render();
-  $('wheelResult').textContent='تبریک! '+fa(reward)+' ستاره گرفتی!';
-  notify('جایزه گردونه دریافت شد!');
- },4100);
-}
-
-/* Star hunt */
-let huntInterval=null,huntRemaining=20,huntScore=0;
-function startHunt(){
- if(!loginUser())return;
- if(huntInterval)clearInterval(huntInterval);
- huntRemaining=20;huntScore=0;
- $('huntScore').textContent='۰';$('huntTime').textContent='۲۰';
- spawnHuntStar();
- huntInterval=setInterval(()=>{
-  huntRemaining--;
-  $('huntTime').textContent=fa(huntRemaining);
-  if(huntRemaining<=0){
-   clearInterval(huntInterval);huntInterval=null;
-   $('starHunt').innerHTML='<div style="text-align:center;padding:80px 5px">پایان بازی! امتیاز: '+fa(huntScore)+'</div>';
-   const reward=Math.min(huntScore,20);
-   getUser(current).points+=reward;
-   addHistory('بازی شکار ستاره +'+reward);
-   save();render();weeklyProgress();
-   notify('بازی تمام شد؛ '+fa(reward)+' ستاره گرفتی!');
-  }
- },1000);
-}
-function spawnHuntStar(){
- const area=$('starHunt');area.innerHTML='';
- const star=document.createElement('button');
- star.className='hunt-star';star.textContent='✦';
- star.style.left=(5+Math.random()*85)+'%';
- star.style.top=(5+Math.random()*75)+'%';
- star.onclick=()=>{
-  huntScore++;$('huntScore').textContent=fa(huntScore);
-  spawnHuntStar();
- };
- area.appendChild(star);
-}
-
-/* Daily streak */
-function getStreak(){
- return read('streak_'+(current||'guest'),{count:0,last:''});
-}
-function claimStreak(){
- if(!loginUser())return;
- let s=getStreak(),today=new Date().toDateString();
- if(s.last===today)return notify('امروز جایزه زنجیره ورود را گرفتی.');
- const yesterday=new Date(Date.now()-86400000).toDateString();
- s.count=s.last===yesterday?s.count+1:1;s.last=today;
- const reward=Math.min(5+s.count*2,30);
- getUser(current).points+=reward;
- write('streak_'+current,s);
- addHistory('زنجیره ورود روز '+s.count+' +'+reward);
- save();render();notify('روز '+s.count+' زنجیره ورود؛ '+reward+' ستاره!');
-}
-
-/* 3D card movement */
-document.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch')return;
- const card=e.target.closest?.('.card');
- if(!card)return;
- const r=card.getBoundingClientRect();
- const x=(e.clientX-r.left)/r.width;
- const y=(e.clientY-r.top)/r.height;
- card.style.transform=`perspective(900px) rotateX(${(0.5-y)*8}deg) rotateY(${(x-0.5)*8}deg) translateY(-4px)`;
-});
-document.addEventListener('pointerout',e=>{
- const card=e.target.closest?.('.card');
- if(card&&!card.contains(e.relatedTarget))card.style.transform='';
-});
-
-function render(){
- renderChallenges();renderRanking();renderProfile();
- renderShop();renderGames();renderAdmin();renderHomeFeatures();
- $('statChallenges').textContent=fa(challenges.length);
- $('statUsers').textContent=fa(users.length);
- $('statPoints').textContent=fa(users.reduce((s,u)=>s+u.points,0));
- $('statAnswers').textContent=fa(answers.filter(a=>a.status==='approved').length);
- if(current){updateWeekly();}
-}
-
-/* Animated universe */
-function initUniverse(){
- const canvas=$('universe'),ctx=canvas.getContext('2d');
- let w,h,stars=[];
- function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  w=canvas.width=innerWidth*dpr;
-  h=canvas.height=innerHeight*dpr;
-  canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
-  stars=Array.from({length:180},()=>({
-   x:Math.random()*w,y:Math.random()*h,
-   r:Math.random()*1.8*dpr,
-   speed:(.15+Math.random()*.6)*dpr,
-   alpha:.2+Math.random()*.8
-  }));
- }
- resize();addEventListener('resize',resize);
- function draw(){
-  ctx.clearRect(0,0,w,h);
-  for(const s of stars){
-   s.y+=s.speed;
-   if(s.y>h){s.y=0;s.x=Math.random()*w}
-   ctx.globalAlpha=s.alpha*(.65+.35*Math.sin(Date.now()*.001+s.x));
-   ctx.fillStyle='#c9ff8a';
-   ctx.fillRect(s.x,s.y,s.r,s.r);
-  }
-  ctx.globalAlpha=1;
-  requestAnimationFrame(draw);
- }
- draw();
-}
-
-initUniverse();
-render();
+function renderShop(){$('#shopList').innerHTML=products.map(p=>{let owned=state.owned.includes(p.id);return `<article class="card product-card"><div class="product-art">${p.icon}</div><h3>${safe(p.name)}</h3><p class="muted">${safe(p.desc)}</p><div class="product-bottom"><span class="price">✦ ${fa(p.price)}</span><button class="btn ${owned?'btn-ghost':'btn-primary'}" ${owned?'disabled':''} onclick="buy('${p.id}')">${owned?'آزاد شده':'خرید'}</button></div></article>`}).join('')}
+function buy(id){let p=products.find(x=>x.id===id);if(!p||state.owned.includes(id))return;if(state.user.points<p.price){showToast('امتیازت برای این آیتم کافی نیست.');return}state.user.points-=p.price;state.owned.push(id);state.user.inventory.push(p.name);save();showToast('آیتم با موفقیت آزاد شد!')}
+function renderInventory(){$('#inventory').innerHTML=state.user.inventory.length?state.user.inventory.map(x=>`<span class="tag" style="margin:4px">${safe(x)}</span>`).join(''):'هنوز آیتمی نداری.'}
+function renderRanks(){let all=[...state.members];let me=all.find(x=>x.name===state.user.name);if(!me){me={name:state.user.name,points:state.user.points,level:state.user.level};all.push(me)}else{me.points=state.user.points;me.level=state.user.level}all.sort((a,b)=>b.points-a.points);$('#rankRows').innerHTML=all.map((m,i)=>`<tr><td><span class="rank-num">${i+1}</span></td><td>🐼 ${safe(m.name)}</td><td>${fa(m.level||levelFor(m.points))}</td><td>✦ ${fa(m.points)}</td></tr>`).join('')}
+$('#dailyBtn').onclick=()=>{if(state.user.lastDaily===today())return;state.user.lastDaily=today();state.user.points+=25;state.user.streak++;save();showToast('۲۵ امتیاز روزانه دریافت کردی!')};
+$('#chestBtn').onclick=()=>{if(state.claimedChest===today()){showToast('صندوق امروز را قبلاً باز کرده‌ای.');return}state.claimedChest=today();let prize=[10,15,20,30,45][Math.floor(Math.random()*5)];state.user.points+=prize;save();showToast('صندوق باز شد! جایزه: '+fa(prize)+' امتیاز')};
+$('#spinBtn').onclick=()=>{if(state.user.lastSpin===today()){showToast('گردونه را امروز چرخانده‌ای.');return}state.user.lastSpin=today();let wheel=$('#wheel');let deg=1800+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${deg}deg)`;setTimeout(()=>{let prize=[5,10,15,25,40][Math.floor(Math.random()*5)];state.user.points+=prize;save();showToast('جایزه‌ی گردونه: '+fa(prize)+' امتیاز!')},4100)};
+$('#codeBtn').onclick=()=>{let code=$('#dailyCode').value.trim().toUpperCase();if(code!=='STAR2026'){showToast('کد معتبر نیست.');return}if(state.codeClaimed===today()){showToast('کد امروز قبلاً استفاده شده.');return}state.codeClaimed=today();state.user.points+=50;save();showToast('کد درست بود! ۵۰ امتیاز دریافت کردی.')};
+$('#secretBtn').onclick=()=>{if(state.claimedSecret===today()){showToast('ماموریت مخفی امروز انجام شده.');return}openModal('ماموریت مخفی',`<p>راز امروز: یک جمله‌ی کوتاه بنویس که با «ستاره‌ها» شروع شود.</p><div class="field"><textarea id="secretAnswer" placeholder="جمله‌ی مخفی..."></textarea></div><button class="btn btn-primary" onclick="claimSecret()">ثبت ماموریت</button>`)};
+function claimSecret(){if($('#secretAnswer').value.trim().length<8){showToast('جمله کمی کوتاه است.');return}state.claimedSecret=today();state.user.points+=20;save();closeModal();showToast('ماموریت مخفی کامل شد! +۲۰')}
+$('#saveProfile').onclick=()=>{let n=$('#nameInput').value.trim();if(n.length<2){showToast('نام باید حداقل دو حرف باشد.');return}let old=state.user.name;state.user.name=n;state.user.title=$('#titleInput').value;let m=state.members.find(x=>x.name===old);if(m)m.name=n;save();showToast('پروفایل ذخیره شد.');if(isAdmin())$('#adminNav').style.display='flex'};
+function openAdminForm(type){if(!isAdmin()){showToast('دسترسی مدیر لازم است.');return}if(type==='mission')openModal('ساخت ماموریت تازه',`<div class="field"><label>عنوان</label><input id="mTitle"></div><div class="field"><label>توضیحات</label><textarea id="mDesc"></textarea></div><div class="form-grid"><div class="field"><label>امتیاز</label><input id="mReward" type="number" value="40"></div><div class="field"><label>آیکون</label><input id="mIcon" value="✦"></div></div><button class="btn btn-primary" onclick="createMission()">انتشار ماموریت</button>`);
+ if(type==='reward')openModal('هدیه‌ی امتیاز',`<div class="field"><label>نام کاربر</label><input id="rewardName" placeholder="نام دقیق کاربر"></div><div class="field"><label>مقدار امتیاز</label><input id="rewardValue" type="number" value="25"></div><button class="btn btn-primary" onclick="giveReward()">ثبت هدیه</button>`)}
+function createMission(){let title=$('#mTitle').value.trim(),desc=$('#mDesc').value.trim(),reward=Math.max(1,Number($('#mReward').value)||1);if(!title||!desc){showToast('عنوان و توضیح را کامل کن.');return}state.missions.unshift({id:Date.now(),title,desc,reward,icon:$('#mIcon').value||'✦',type:'ویژه',active:true});save();closeModal();showToast('ماموریت منتشر شد.')}
+function giveReward(){let name=$('#rewardName').value.trim(),v=Math.max(0,Number($('#rewardValue').value)||0);let m=state.members.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!m){showToast('این عضو در فهرست محلی نیست.');return}m.points+=v;if(name===state.user.name)state.user.points+=v;save();closeModal();showToast('هدیه ثبت شد.')}
+function renderPending(){let box=$('#pendingBox'),pending=state.submissions.filter(s=>s.status==='pending');box.innerHTML=pending.length?pending.map(s=>{let m=state.missions.find(x=>x.id===s.mission);return `<div class="quest" style="align-items:flex-start"><div class="quest-icon">✉</div><div style="flex:1"><b>${safe(s.user)} · ${safe(m?.title||'ماموریت حذف‌شده')}</b><p class="muted">${safe(s.answer)}</p><button class="btn btn-primary" onclick="review(${s.id},true)">تایید +${fa(s.reward)}</button> <button class="btn btn-ghost" onclick="review(${s.id},false)">رد پاسخ</button></div></div>`}).join(''):'<div class="empty">درخواستی برای بررسی وجود ندارد.</div>'}
+function review(id,ok){let s=state.submissions.find(x=>x.id===id);if(!s||s.status!=='pending')return;s.status=ok?'approved':'rejected';if(ok){let member=state.members.find(m=>m.name===s.user);if(member)member.points+=s.reward;if(s.user===state.user.name){state.user.points+=s.reward;state.user.done++}}save();renderPending();showToast(ok?'پاسخ تایید شد.':'پاسخ رد شد.')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='star-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('فایل پشتیبان آماده شد.')}
+function resetData(){if(!confirm('تمام داده‌های محلی پاک شود؟'))return;localStorage.removeItem(STORE);state=structuredClone(defaultState);renderAll();go('home');showToast('اطلاعات محلی بازنشانی شد.')}
+function openModal(title,content){$('#modalTitle').textContent=title;$('#modalContent').innerHTML=content;$('#modalBackdrop').classList.add('show')}
+function closeModal(){$('#modalBackdrop').classList.remove('show')}
+$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initStars(){let c=$('#stars'),ctx=c.getContext('2d'),w,h,stars=[];function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.min(180,Math.floor(innerWidth/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random()*.7+.15,s:Math.random()*.25+.04}))}function draw(){ctx.clearRect(0,0,w,h);for(let p of stars){p.y+=p.s*devicePixelRatio;if(p.y>h){p.y=0;p.x=Math.random()*w}ctx.globalAlpha=p.a*(.6+Math.sin(Date.now()/900+p.x)*.35);ctx.fillStyle='#9bffd0';ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}resize();addEventListener('resize',resize);draw()}
+$('#nameInput').value=state.user.name;$('#titleInput').value=state.user.title;$('#adminNav').style.display=isAdmin()?'flex':'none';
+if(!state.members.some(m=>m.name===state.user.name))state.members.push({name:state.user.name,points:state.user.points,level:state.user.level});
+initStars();renderAll();
 </script>
 </body>
- <!-- STAR ☆ Flying Snake -->
-<div class="snake-flyby" aria-hidden="true"></div>
-
-<style>
-.snake-flyby {
-  position: fixed;
-  z-index: 99999;
-  pointer-events: none;
-
-  width: min(32vw, 350px);
-  aspect-ratio: 1;
-
-  left: -380px;
-  top: 50%;
-
-  background-image: url("snake-sprite.png");
-  background-size: 300% 300%;
-  background-repeat: no-repeat;
-  background-position: 0% 0%;
-
-  filter:
-    drop-shadow(0 0 8px #ff102e)
-    drop-shadow(0 0 22px #ff001e);
-
-  opacity: .9;
-  mix-blend-mode: screen;
-
-  animation:
-    snake-cross 13s linear infinite,
-    snake-frames 1.2s steps(1) infinite;
-}
-
-@keyframes snake-cross {
-  0% {
-    left: -380px;
-    top: 75%;
-    transform: rotate(-12deg) scale(.8);
-  }
-
-  35% {
-    top: 35%;
-    transform: rotate(8deg) scale(1);
-  }
-
-  70% {
-    top: 55%;
-    transform: rotate(-8deg) scale(1.05);
-  }
-
-  100% {
-    left: 110%;
-    top: 15%;
-    transform: rotate(12deg) scale(.8);
-  }
-}
-
-@keyframes snake-frames {
-  0% { background-position: 0% 0%; }
-  11.1% { background-position: 50% 0%; }
-  22.2% { background-position: 100% 0%; }
-  33.3% { background-position: 0% 50%; }
-  44.4% { background-position: 50% 50%; }
-  55.5% { background-position: 100% 50%; }
-  66.6% { background-position: 0% 100%; }
-  77.7% { background-position: 50% 100%; }
-  88.8% { background-position: 100% 100%; }
-}
-
-@media (max-width: 600px) {
-  .snake-flyby {
-    width: 220px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snake-flyby {
-    animation: none;
-    display: none;
-  }
-}
-</style>
-</html>
+                                                                                                                                                                                                   </html>
