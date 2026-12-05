@@ -2,409 +2,501 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STAR ☆ | دنیای چالش‌ها</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR ☆ | Galaxy Challenge</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
 
 :root{
- --green:#b7ff35;--dark:#07100c;--panel:#101d17;
- --light:#eaffdc;--muted:#91a795;--gold:#ffd65a;
+ --bg:#050d09;--panel:#102019;--panel2:#172b20;
+ --green:#baff35;--green2:#67e849;--gold:#ffd76b;
+ --text:#edffe9;--muted:#91aa96;--red:#ff7777;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--dark);color:var(--light);
- font-family:Vazirmatn,sans-serif;overflow-x:hidden;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Vazirmatn,sans-serif;min-height:100vh;
+ background-image:
+ radial-gradient(ellipse at 10% 10%,#21462a66,transparent 35%),
+ radial-gradient(ellipse at 90% 80%,#1d432e55,transparent 40%);
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:
- radial-gradient(ellipse at 20% 20%,#173b2366,transparent 45%),
- radial-gradient(ellipse at 80% 80%,#1e3c2b55,transparent 45%),
- linear-gradient(135deg,#050b08,#0b1710);
-}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
-.pixel-star{
- position:absolute;color:var(--green);font-size:15px;
- animation:twinkle 3s infinite ease-in-out;
- text-shadow:0 0 12px var(--green);
-}
-@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}
-50%{opacity:1;transform:scale(1.3)}}
+#space{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.star{position:absolute;color:var(--green);animation:blink 3s infinite;text-shadow:0 0 12px var(--green)}
+@keyframes blink{50%{opacity:.2;transform:scale(.6)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes glow{50%{box-shadow:0 0 25px #baff3566}}
 header{
- padding:18px 6%;display:flex;align-items:center;
- justify-content:space-between;gap:12px;flex-wrap:wrap;
- border-bottom:1px solid #b7ff3522;background:#07100cbb;
- position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)
+ position:sticky;top:0;z-index:5;padding:12px 4%;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ background:#07110ddd;border-bottom:1px solid #baff3533;
+ backdrop-filter:blur(15px);flex-wrap:wrap
 }
 .logo{font-size:25px;font-weight:900;color:var(--green)}
-.logo span{color:var(--gold);font-size:31px;animation:spin 8s linear infinite;display:inline-block}
-@keyframes spin{to{transform:rotate(360deg)}}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button,.btn{
- border:1px solid #b7ff3555;background:#17271c;color:var(--green);
- padding:10px 15px;border-radius:12px;cursor:pointer;
- font:inherit;transition:.2s;text-decoration:none;
+.logo b{color:var(--gold);display:inline-block;animation:float 3s infinite}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{
+ font:inherit;cursor:pointer;color:var(--green);
+ background:linear-gradient(145deg,#1b3222,#0b1710);
+ border:1px solid #baff3555;border-radius:12px;
+ padding:9px 13px;transition:.2s
 }
-button:hover,.btn:hover{background:#b7ff35;color:#07100c;transform:translateY(-2px);box-shadow:0 0 18px #b7ff3555}
-button.primary{background:var(--green);color:#07100c;font-weight:900}
-button.danger{border-color:#ff6969;color:#ff9696}
+button:hover{transform:translateY(-3px);box-shadow:0 5px 20px #baff3533;border-color:var(--green)}
+button.primary{background:linear-gradient(135deg,#d5ff78,#83df39);color:#09130b;font-weight:900}
 button.gold{border-color:var(--gold);color:var(--gold)}
-main{max-width:1100px;margin:auto;padding:28px 18px 80px}
+button.red{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.panda{
+ display:inline-grid;grid-template-columns:repeat(5,3px);
+ grid-template-rows:repeat(5,3px);gap:1px;
+ vertical-align:middle;margin-left:7px;transform:scale(1.05)
+}
+.panda i{width:3px;height:3px;background:transparent}
+.panda i.on{background:#f4fff0}
+.panda i.dark{background:#101510}
+main{max-width:1120px;margin:auto;padding:25px 17px 70px}
+section{display:none}
+section.active{display:block}
 .hero{
- text-align:center;padding:65px 15px 50px;
- border:1px solid #b7ff3533;border-radius:25px;
- background:linear-gradient(135deg,#12251aee,#09140eee);
- box-shadow:0 0 45px #75ff1512;position:relative;overflow:hidden
+ text-align:center;padding:65px 15px 55px;border-radius:28px;
+ background:linear-gradient(145deg,#193522ee,#09140eee);
+ border:1px solid #baff3555;box-shadow:0 20px 70px #0008,0 0 35px #baff3518;
+ transform:perspective(900px) rotateX(2deg);overflow:hidden
 }
-.hero h1{font-size:clamp(32px,7vw,65px);margin:0;color:var(--green);text-shadow:0 0 25px #b7ff3566}
-.hero p{color:var(--muted);font-size:16px}
-.hero-star{font-size:48px;color:var(--gold);display:block;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px) rotate(15deg)}}
-.section-title{color:var(--green);font-size:23px;margin:35px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.hero .bigstar{font-size:50px;color:var(--gold);animation:float 3s infinite;display:block}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:8px;color:var(--green);text-shadow:0 0 25px #baff3566}
+.hero p{color:var(--muted)}
+h2.heading{color:var(--green);margin:32px 0 15px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .card{
- background:linear-gradient(145deg,#14251b,#0c1711);
- border:1px solid #b7ff3533;border-radius:18px;padding:19px;
- box-shadow:0 8px 25px #0005;transition:.25s;
+ background:linear-gradient(145deg,#193123,#0b1710);
+ border:1px solid #baff3533;border-radius:18px;padding:17px;
+ box-shadow:0 12px 28px #0005;transition:.25s;
 }
-.card:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 0 25px #b7ff3522}
-.card h3{margin:8px 0;color:var(--green)}
-.card p{color:#b4c6b7;line-height:1.9;font-size:14px}
-.tag{display:inline-block;padding:4px 10px;border-radius:30px;background:#b7ff3517;color:var(--green);font-size:12px}
-.points{color:var(--gold);font-weight:900}
+.card:hover{transform:translateY(-4px) perspective(600px) rotateX(2deg);border-color:#baff35}
+.card h3{color:var(--green);margin:7px 0}
+.card p{color:#c0d3c3;line-height:1.9;font-size:14px;white-space:pre-wrap}
+.tag{font-size:12px;color:var(--green);background:#baff3519;padding:4px 9px;border-radius:20px}
+.goldtext{color:var(--gold);font-weight:900}
 .muted{color:var(--muted);font-size:13px}
-.panel{
- background:#101d17;border:1px solid #b7ff3533;
- border-radius:18px;padding:20px;margin-top:18px
-}
+.panel{padding:20px;background:#102019ed;border:1px solid #baff3533;border-radius:18px;margin:15px 0}
+.stat{text-align:center}
+.stat strong{display:block;font-size:29px;color:var(--green)}
 input,textarea,select{
- width:100%;padding:12px;margin:7px 0 14px;
- border:1px solid #36523c;border-radius:10px;
- background:#08120c;color:white;font:inherit;outline:none
+ display:block;width:100%;margin:7px 0 14px;padding:12px;
+ border:1px solid #3c6044;border-radius:10px;background:#08130c;
+ color:white;font:inherit;outline:none
 }
-input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 10px #b7ff3522}
-textarea{min-height:90px;resize:vertical}
-label{color:#c7ddc9;font-size:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea{min-height:90px}
+label{font-size:13px;color:#c5ddc8}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tabs button.active{background:var(--green);color:#08130c}
 .hidden{display:none!important}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tabs button.active{background:var(--green);color:#07100c}
-.stat{font-size:26px;color:var(--green);font-weight:900}
-.statbox{text-align:center}
-.panda{font-size:15px;margin-left:5px;filter:drop-shadow(0 0 5px #b7ff35)}
-.userline{padding:10px;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;gap:8px}
-.status{font-size:12px;color:var(--gold)}
-footer{text-align:center;color:#78917d;padding:35px 10px;border-top:1px solid #b7ff3522}
+.line{padding:12px 3px;border-bottom:1px solid #ffffff17;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 #toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:var(--green);color:#07100c;padding:12px 20px;
- border-radius:12px;z-index:50;display:none;font-weight:bold;
- box-shadow:0 0 20px #b7ff3577
+ display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+ background:var(--green);color:#07120a;padding:12px 20px;border-radius:12px;
+ z-index:20;font-weight:900;box-shadow:0 0 25px #baff3588
 }
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #baff3522}
+.small{font-size:12px;color:var(--muted)}
+.badge{color:var(--gold)}
 @media(max-width:600px){
- header{position:relative}.hero{padding:40px 12px}
- nav button{padding:8px 10px;font-size:12px}
+ header{position:relative}nav button{font-size:12px;padding:8px}
+ .hero{padding:40px 10px}
 }
 </style>
 </head>
 <body>
-<div id="stars"></div>
+<div id="space"></div>
 <header>
- <div class="logo"><span>★</span> STAR ☆</div>
+ <div class="logo"><b>★</b> STAR ☆</div>
  <nav>
-  <button onclick="showPage('home')">خانه</button>
-  <button onclick="showPage('challenges')">چالش‌ها</button>
-  <button onclick="showPage('ranking')">رتبه‌بندی</button>
-  <button onclick="showPage('profile')">پروفایل</button>
-  <button onclick="showPage('admin')">مدیریت</button>
+  <button onclick="page('home')">خانه</button>
+  <button onclick="page('challenges')">چالش‌ها</button>
+  <button onclick="page('ranking')">رتبه‌ها</button>
+  <button onclick="page('profile')">پروفایل</button>
+  <button onclick="page('shop')">فروشگاه</button>
+  <button onclick="page('games')">بازی‌ها</button>
+  <button onclick="page('admin')">مدیریت</button>
  </nav>
 </header>
 
 <main>
-<section id="home">
+<section id="home" class="active">
  <div class="hero">
-  <span class="hero-star">✦</span>
-  <h1>به دنیای STAR خوش اومدی</h1>
-  <p>اینجا جاییه که مأموریت‌ها شروع می‌شن و ستاره‌ها ساخته می‌شن!</p>
-  <button class="primary" onclick="showPage('challenges')">شروع مأموریت‌ها ✧</button>
+  <span class="bigstar">✦</span>
+  <h1>STAR GALAXY</h1>
+  <p>یک جهان پر از مأموریت، رقابت و جایزه</p>
+  <button class="primary" onclick="page('challenges')">ورود به مأموریت‌ها</button>
  </div>
- <h2 class="section-title">وضعیت دنیای ستاره‌ای</h2>
+ <h2 class="heading">وضعیت کهکشان</h2>
  <div class="grid">
-  <div class="card statbox"><div class="stat" id="homeChallenges">۰</div><div>چالش منتشرشده</div></div>
-  <div class="card statbox"><div class="stat" id="homeUsers">۰</div><div>عضو ثبت‌شده</div></div>
-  <div class="card statbox"><div class="stat" id="homePoints">۰</div><div>ستاره‌های کسب‌شده</div></div>
+  <div class="card stat"><strong id="totalC">۰</strong>چالش‌ها</div>
+  <div class="card stat"><strong id="totalU">۰</strong>اعضا</div>
+  <div class="card stat"><strong id="totalP">۰</strong>ستاره جمع‌شده</div>
+  <div class="card stat"><strong id="totalA">۰</strong>پاسخ‌های تأییدشده</div>
  </div>
- <h2 class="section-title">چالش‌های تازه</h2>
- <div class="grid" id="homeList"></div>
+ <h2 class="heading">مأموریت‌های تازه</h2>
+ <div id="homeChallenges" class="grid"></div>
+ <h2 class="heading">امکانات کهکشان</h2>
+ <div class="grid" id="featureGrid"></div>
 </section>
 
-<section id="challenges" class="hidden">
- <h2 class="section-title">✦ تالار مأموریت‌ها</h2>
- <p class="muted">چالش موردنظرت رو انتخاب کن و بعد از انجامش پاسخت رو ثبت کن.</p>
- <div class="grid" id="challengeList"></div>
+<section id="challenges">
+ <h2 class="heading">✦ تالار مأموریت‌ها</h2>
+ <p class="muted">چالش را انتخاب کن، انجام بده و پاسخت را برای مدیر بفرست.</p>
+ <div id="challengeList" class="grid"></div>
 </section>
 
-<section id="ranking" class="hidden">
- <h2 class="section-title">🏆 تالار افتخار</h2>
+<section id="ranking">
+ <h2 class="heading">🏆 تالار افتخار</h2>
  <div class="panel" id="rankingList"></div>
 </section>
 
-<section id="profile" class="hidden">
- <h2 class="section-title">پروفایل بازیکن</h2>
+<section id="profile">
+ <h2 class="heading">پروفایل بازیکن</h2>
  <div class="panel">
-  <label>نام کاربری</label>
-  <input id="profileName" maxlength="24" placeholder="نام دلخواهت">
+  <label>نام نمایشی</label><input id="profileName" maxlength="24">
   <button class="primary" onclick="saveProfile()">ذخیره پروفایل</button>
   <div class="grid" style="margin-top:20px">
-   <div class="card statbox"><div class="stat" id="myPoints">۰</div>ستاره‌های من</div>
-   <div class="card statbox"><div class="stat" id="myDone">۰</div>پاسخ‌های تأییدشده</div>
+   <div class="card stat"><strong id="myPoints">۰</strong>ستاره من</div>
+   <div class="card stat"><strong id="myLevel">۱</strong>سطح من</div>
+   <div class="card stat"><strong id="myDone">۰</strong>چالش انجام‌شده</div>
   </div>
-  <p class="muted">کنار نام تمام اعضا یک پاندا پیکسلی کوچک قرار می‌گیرد. 🐼</p>
+  <h3 class="heading">نشان‌های من</h3>
+  <div id="myBadges" class="grid"></div>
+  <h3 class="heading">تاریخچه فعالیت</h3>
+  <div id="myHistory"></div>
  </div>
 </section>
 
-<section id="admin" class="hidden">
- <h2 class="section-title">🚀 اتاق فرمان مدیر</h2>
+<section id="shop">
+ <h2 class="heading">🛍 فروشگاه ستاره‌ای</h2>
+ <p class="muted">با ستاره‌هایی که جمع کردی آیتم بخر.</p>
+ <div class="panel">موجودی: <b class="goldtext" id="shopBalance">۰</b> ★</div>
+ <div id="shopItems" class="grid"></div>
+</section>
+
+<section id="games">
+ <h2 class="heading">🎮 سرگرمی‌های کهکشانی</h2>
+ <div class="grid">
+  <div class="card"><h3>🎁 صندوق شانس</h3><p>هر روز یک بار شانس خودت رو امتحان کن.</p><button class="gold" onclick="openChest()">باز کردن صندوق</button></div>
+  <div class="card"><h3>🌞 جایزه روزانه</h3><p>برای فعالیت روزانه‌ات ستاره بگیر.</p><button class="primary" onclick="dailyReward()">دریافت جایزه</button></div>
+  <div class="card"><h3>🔐 رمز روز</h3><p>مدیر می‌تواند رمز روز را در پنل مدیریت تعیین کند.</p><input id="dailyCode" placeholder="رمز امروز"><button onclick="checkCode()">ثبت رمز</button></div>
+  <div class="card"><h3>🗳 رأی‌گیری</h3><p id="pollQuestion">هنوز نظرسنجی فعالی وجود ندارد.</p><div id="pollChoices"></div></div>
+  <div class="card"><h3>🧠 آزمون کوتاه</h3><p id="quizQuestion">آزمون جدید به‌زودی...</p><div id="quizChoices"></div></div>
+  <div class="card"><h3>🌌 فصل رقابتی</h3><p id="seasonInfo">فصل اول کهکشان</p></div>
+ </div>
+</section>
+
+<section id="admin">
+ <h2 class="heading">🚀 اتاق فرمان مدیر</h2>
  <div id="adminLogin" class="panel">
-  <p>ورود مدیر برای ساخت و مدیریت مأموریت‌ها</p>
-  <label>نام کاربری مدیر</label>
-  <input id="adminName" placeholder="نام کاربری مدیر">
-  <button class="primary" onclick="adminLogin()">ورود به اتاق فرمان</button>
-  <p class="muted">نام کاربری مدیر: mari_1</p>
+  <p>ورود مدیر</p>
+  <label>نام کاربری</label><input id="adminUser" placeholder="نام کاربری">
+  <button class="primary" onclick="loginAdmin()">ورود به اتاق فرمان</button>
+  <p class="small">نام کاربری مدیر: mari_1</p>
  </div>
  <div id="adminPanel" class="hidden">
   <div class="tabs">
    <button class="active" onclick="adminTab('create',this)">ساخت چالش</button>
-   <button onclick="adminTab('manage',this)">مدیریت چالش‌ها</button>
-   <button onclick="adminTab('answers',this)">پاسخ اعضا</button>
+   <button onclick="adminTab('manage',this)">چالش‌ها</button>
+   <button onclick="adminTab('answers',this)">پاسخ‌ها</button>
    <button onclick="adminTab('members',this)">اعضا</button>
+   <button onclick="adminTab('events',this)">رویدادها</button>
+   <button onclick="adminTab('settings',this)">تنظیمات</button>
   </div>
   <div id="tab-create" class="panel">
-   <h3>✧ انتشار مأموریت جدید</h3>
-   <label>عنوان چالش</label>
-   <input id="cTitle" placeholder="مثلاً رمز ستاره گمشده">
-   <label>توضیحات و قوانین</label>
-   <textarea id="cDesc" placeholder="اعضا باید چه کاری انجام بدن؟"></textarea>
+   <h3>ساخت مأموریت جدید</h3>
+   <label>عنوان</label><input id="newTitle" placeholder="نام مأموریت">
+   <label>توضیحات</label><textarea id="newDesc" placeholder="قوانین و روش انجام چالش"></textarea>
    <div class="row">
-    <div><label>نوع چالش</label>
-     <select id="cType">
-      <option>معمایی</option><option>رمزگشایی</option>
-      <option>مأموریت فضایی</option><option>خلاقیت</option>
-      <option>کارآگاهی</option><option>مسابقه سرعتی</option>
+    <div><label>دسته‌بندی</label>
+     <select id="newType">
+      <option>معمایی</option><option>رمزگشایی</option><option>مأموریت فضایی</option>
+      <option>خلاقیت</option><option>کارآگاهی</option><option>مسابقه سرعتی</option>
+      <option>اتاق فرار</option><option>غول آخر</option>
      </select>
     </div>
-    <div><label>امتیاز</label><input id="cPoints" type="number" min="1" max="1000" value="20"></div>
+    <div><label>امتیاز</label><input id="newPoints" type="number" min="1" max="1000" value="20"></div>
    </div>
-   <label>مهلت انجام (اختیاری)</label>
-   <input id="cDeadline" type="date">
-   <button class="primary" onclick="createChallenge()">انتشار چالش ✦</button>
+   <label>مهلت (اختیاری)</label><input id="newDeadline" type="date">
+   <button class="primary" onclick="createChallenge()">انتشار مأموریت</button>
   </div>
-  <div id="tab-manage" class="panel hidden">
-   <h3>مدیریت چالش‌های منتشرشده</h3>
-   <div id="manageList"></div>
+  <div id="tab-manage" class="panel hidden"><h3>مدیریت چالش‌ها</h3><div id="manageList"></div></div>
+  <div id="tab-answers" class="panel hidden"><h3>بررسی پاسخ‌ها</h3><div id="answerList"></div></div>
+  <div id="tab-members" class="panel hidden"><h3>اعضای کهکشان</h3><div id="memberList"></div></div>
+  <div id="tab-events" class="panel hidden">
+   <h3>ساخت رویداد</h3>
+   <label>عنوان رویداد</label><input id="eventTitle">
+   <label>توضیحات</label><textarea id="eventDesc"></textarea>
+   <button class="primary" onclick="createEvent()">انتشار رویداد</button>
+   <div id="eventList"></div>
+   <hr>
+   <h3>تنظیم رمز روز</h3><input id="adminCode" placeholder="رمز امروز">
+   <button onclick="saveCode()">ذخیره رمز</button>
+   <hr>
+   <h3>نظرسنجی</h3>
+   <input id="pollTitle" placeholder="سؤال نظرسنجی">
+   <input id="pollOption1" placeholder="گزینه اول">
+   <input id="pollOption2" placeholder="گزینه دوم">
+   <button onclick="createPoll()">انتشار نظرسنجی</button>
   </div>
-  <div id="tab-answers" class="panel hidden">
-   <h3>بررسی پاسخ اعضا</h3>
-   <div id="answerList"></div>
+  <div id="tab-settings" class="panel hidden">
+   <h3>تنظیمات کهکشان</h3>
+   <label>عنوان فصل</label><input id="seasonTitle" placeholder="مثلاً فصل زمستان">
+   <button onclick="saveSeason()">ذخیره فصل</button>
+   <p class="small">برای مدیریت امن کاربران و داده‌های مشترک باید نسخه آنلاین به سرور متصل شود.</p>
   </div>
-  <div id="tab-members" class="panel hidden">
-   <h3>فهرست اعضا</h3>
-   <div id="memberList"></div>
-  </div>
-  <button class="danger" onclick="adminLogout()">خروج از مدیریت</button>
+  <button class="red" onclick="logoutAdmin()">خروج مدیر</button>
  </div>
 </section>
 </main>
-
-<footer>STAR ☆ — دنیای مأموریت‌های ستاره‌ای <br> ساخته‌شده با انرژی سبز فسفری ✦</footer>
+<footer>STAR ☆ — Explore the Galaxy ✦</footer>
 <div id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
-const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
-const write=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
-
-let challenges=read('star_challenges',[]);
-let users=read('star_users',[]);
-let answers=read('star_answers',[]);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('star_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('star_'+k,JSON.stringify(v));
+let challenges=get('challenges',[]);
+let users=get('users',[]);
+let answers=get('answers',[]);
+let items=get('items',[]);
+let events=get('events',[]);
 let current=localStorage.getItem('star_current')||'';
-let isAdmin=false;
+let admin=false;
+let poll=get('poll',null);
+let code=get('code','');
+let season=get('season','فصل اول کهکشان');
+let votes=get('votes',[]);
+let history=get('history',[]);
 
-function saveAll(){
- write('star_challenges',challenges);
- write('star_users',users);
- write('star_answers',answers);
-}
-function toast(msg){
- $('toast').textContent=msg;$('toast').style.display='block';
- setTimeout(()=>$('toast').style.display='none',2600);
-}
+const features=[
+['🌠','نقشه کهکشانی','نمایش مسیر پیشرفت'],
+['👑','لیگ رقابتی','برنز تا الماس'],
+['🏅','نشان‌ها','دستاوردهای ویژه'],
+['🪐','سیاره شخصی','ارتقای سیاره'],
+['🧩','اتاق فرار','مأموریت چندمرحله‌ای'],
+['🎴','کارت کمیاب','جمع‌آوری کارت‌ها'],
+['👥','گروه‌ها','رقابت گروهی'],
+['📨','مرکز پیام','اعلان‌ها و پیام‌ها'],
+['🎯','مأموریت مخفی','چالش ویژه'],
+['🎨','شخصی‌سازی','قاب و تم پروفایل'],
+['📅','تقویم','رویدادهای روزانه'],
+['📊','آمار پیشرفته','گزارش عملکرد']
+];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fa(n){return Number(n||0).toLocaleString('fa-IR')}
-function panda(name){return `<span class="panda">🐼</span>${escapeHTML(name)}`}
-function escapeHTML(s){
- return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function panda(){
+ return '<span class="panda">'+
+ ' <i></i><i class="dark"></i><i></i><i class="dark"></i><i></i>'+
+ ' <i class="dark"></i><i class="dark"></i><i></i><i class="dark"></i><i class="dark"></i>'+
+ ' <i></i><i></i><i class="dark"></i><i></i><i></i>'+
+ ' <i></i><i></i><i></i><i></i><i></i>'+
+ ' <i></i><i class="dark"></i><i></i><i class="dark"></i><i></i></span>';
 }
-function getUser(name){return users.find(u=>u.name===name)}
+function save(){
+ put('challenges',challenges);put('users',users);put('answers',answers);
+ put('items',items);put('events',events);put('poll',poll);
+ put('code',code);put('season',season);put('votes',votes);put('history',history);
+}
+function notify(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function user(name){return users.find(x=>x.name===name)}
 function ensureUser(name){
- let u=getUser(name);
- if(!u){u={name,points:0,done:0};users.push(u);saveAll()}
+ let u=user(name);
+ if(!u){u={name,points:0,done:0,bought:[],badges:[],level:1};users.push(u);save()}
  return u;
 }
-function requireUser(){
+function loginUser(){
  if(current)return true;
- let name=prompt('برای ورود، یک نام کاربری انتخاب کن:');
- if(!name||!name.trim())return false;
- current=name.trim().slice(0,24);
- ensureUser(current);
- localStorage.setItem('star_current',current);
- renderAll();return true;
+ let n=prompt('نام کاربری دلخواهت را وارد کن:');
+ if(!n||!n.trim())return false;
+ current=n.trim().slice(0,24);
+ ensureUser(current);localStorage.setItem('star_current',current);render();return true;
 }
-function showPage(id){
- if(id==='profile'&&!requireUser())return;
- document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
- $(id).classList.remove('hidden');
- if(id==='admin'&&!isAdmin){$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden')}
- renderAll();
+function page(id){
+ if(id==='profile'||id==='shop'||id==='games')if(!loginUser())return;
+ document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+ $(id).classList.add('active');render();
 }
 function saveProfile(){
- if(!requireUser())return;
  let n=$('profileName').value.trim();
- if(!n)return toast('اول نام کاربری رو بنویس!');
- if(users.some(u=>u.name===n&&u.name!==current))return toast('این نام قبلاً استفاده شده!');
- let u=getUser(current);u.name=n;
- answers.forEach(a=>{if(a.user===current)a.user=n});
- current=n;localStorage.setItem('star_current',current);saveAll();
- toast('پروفایل ذخیره شد ✦');renderAll();
+ if(!n)return notify('نام را وارد کن.');
+ if(users.some(u=>u.name===n&&u.name!==current))return notify('این نام قبلاً گرفته شده.');
+ let u=user(current);let old=current;
+ u.name=n;answers.forEach(a=>{if(a.user===old)a.user=n});
+ current=n;localStorage.setItem('star_current',n);save();render();notify('پروفایل ذخیره شد.');
+}
+function addHistory(text){
+ history.unshift({user:current,text,date:new Date().toLocaleString('fa-IR')});
+ history=history.slice(0,150);save();
 }
 function createChallenge(){
- let title=$('cTitle').value.trim(),desc=$('cDesc').value.trim();
- let points=Number($('cPoints').value);
- if(!title||!desc)return toast('عنوان و توضیحات رو کامل کن!');
- if(!Number.isFinite(points)||points<1||points>1000)return toast('امتیاز باید بین ۱ تا ۱۰۰۰ باشه.');
- challenges.unshift({
-  id:Date.now(),title,desc,type:$('cType').value,
-  points,deadline:$('cDeadline').value,active:true,
-  created:new Date().toLocaleDateString('fa-IR')
- });
- saveAll();$('cTitle').value='';$('cDesc').value='';
- toast('چالش با موفقیت منتشر شد! 🚀');renderAll();adminTab('manage');
+ let title=$('newTitle').value.trim(),desc=$('newDesc').value.trim(),p=Number($('newPoints').value);
+ if(!title||!desc)return notify('عنوان و توضیحات لازم است.');
+ if(!Number.isInteger(p)||p<1||p>1000)return notify('امتیاز باید بین ۱ تا ۱۰۰۰ باشد.');
+ challenges.unshift({id:Date.now(),title,desc,type:$('newType').value,points:p,deadline:$('newDeadline').value,active:true});
+ save();$('newTitle').value='';$('newDesc').value='';render();notify('چالش منتشر شد!');
+}
+function challengeCard(c){
+ let sent=current&&answers.some(a=>a.challenge===c.id&&a.user===current);
+ return `<div class="card"><span class="tag">${esc(c.type)}</span><h3>✦ ${esc(c.title)}</h3>
+ <p>${esc(c.desc)}</p><div class="row"><span class="goldtext">★ ${fa(c.points)}</span>
+ <span class="small">${c.deadline?'مهلت: '+esc(c.deadline):'بدون مهلت'}</span></div>
+ ${sent?'<p class="badge">✓ پاسخ ارسال شده</p>':`<button class="primary" onclick="submitAnswer(${c.id})">${panda()} انجام مأموریت</button>`}</div>`;
 }
 function submitAnswer(id){
- if(!requireUser())return;
+ if(!loginUser())return;
  let c=challenges.find(x=>x.id===id);
- if(!c||!c.active)return toast('این چالش فعال نیست.');
- if(answers.some(a=>a.challenge===id&&a.user===current))
-  return toast('قبلاً برای این چالش پاسخ فرستادی.');
- let answer=prompt('پاسخ یا توضیحات انجام مأموریتت رو بنویس:');
- if(!answer||!answer.trim())return;
- answers.unshift({id:Date.now(),challenge:id,user:current,text:answer.trim(),status:'pending',date:new Date().toLocaleString('fa-IR')});
- saveAll();toast('پاسخت ثبت شد؛ منتظر بررسی مدیر باش!');renderAll();
+ if(!c||!c.active)return notify('این چالش فعال نیست.');
+ if(answers.some(a=>a.challenge===id&&a.user===current))return notify('قبلاً پاسخ فرستادی.');
+ let text=prompt('پاسخ یا توضیحات انجام مأموریت را بنویس:');
+ if(!text||!text.trim())return;
+ answers.unshift({id:Date.now(),challenge:id,user:current,text:text.trim(),status:'pending',date:new Date().toLocaleString('fa-IR')});
+ addHistory('ارسال پاسخ برای '+c.title);save();render();notify('پاسخت برای بررسی ارسال شد.');
 }
-function createChallengeCard(c){
- let sent=current&&answers.some(a=>a.challenge===c.id&&a.user===current);
- return `<article class="card">
-  <span class="tag">${escapeHTML(c.type)}</span>
-  <h3>✦ ${escapeHTML(c.title)}</h3>
-  <p>${escapeHTML(c.desc)}</p>
-  <div class="row"><span class="points">★ ${fa(c.points)} امتیاز</span>
-  <span class="muted">${c.deadline?'مهلت: '+escapeHTML(c.deadline):'بدون مهلت'}</span></div>
-  <p>${sent?'<span class="status">✓ پاسخ ثبت شده</span>':`<button class="primary" onclick="submitAnswer(${c.id})">ثبت پاسخ</button>`}</p>
- </article>`;
+function approve(id){
+ let a=answers.find(x=>x.id===id);if(!a||a.status!=='pending')return;
+ let u=user(a.user),c=challenges.find(x=>x.id===a.challenge);
+ if(!u)return;
+ a.status='approved';u.points+=(c?.points||0);u.done++;
+ u.level=Math.floor(u.points/100)+1;
+ if(u.done===1&&!u.badges.includes('شروع‌کننده'))u.badges.push('شروع‌کننده');
+ if(u.done>=5&&!u.badges.includes('ستاره فعال'))u.badges.push('ستاره فعال');
+ save();render();notify('پاسخ تأیید شد و ستاره‌ها اضافه شدند!');
+}
+function reject(id){let a=answers.find(x=>x.id===id);if(a){a.status='rejected';save();render();notify('پاسخ رد شد.');}}
+function toggle(id){let c=challenges.find(x=>x.id===id);if(c){c.active=!c.active;save();render();}}
+function removeChallenge(id){
+ if(!confirm('چالش حذف شود؟'))return;
+ challenges=challenges.filter(c=>c.id!==id);save();render();
 }
 function renderChallenges(){
  let active=challenges.filter(c=>c.active);
- $('challengeList').innerHTML=active.length?active.map(createChallengeCard).join(''):'<div class="card">هنوز چالشی منتشر نشده. منتظر مأموریت‌های مدیر باش! ✦</div>';
- $('homeList').innerHTML=active.slice(0,3).map(createChallengeCard).join('')||'<div class="card">به‌زودی چالش‌های جدید می‌رسن!</div>';
+ $('challengeList').innerHTML=active.map(challengeCard).join('')||'<div class="card">هنوز چالشی منتشر نشده است.</div>';
+ $('homeChallenges').innerHTML=active.slice(0,3).map(challengeCard).join('')||'<div class="card">به‌زودی مأموریت‌های تازه می‌رسند!</div>';
 }
 function renderRanking(){
  let sorted=[...users].sort((a,b)=>b.points-a.points);
- $('rankingList').innerHTML=sorted.length?sorted.map((u,i)=>`
- <div class="userline"><span>${['🥇','🥈','🥉'][i]||'★'} ${panda(u.name)}</span>
- <b class="points">${fa(u.points)} ★</b></div>`).join(''):'هنوز عضوی ثبت نشده.';
+ $('rankingList').innerHTML=sorted.map((u,i)=>`<div class="line"><span>${['🥇','🥈','🥉'][i]||'★'} ${panda()} ${esc(u.name)}</span><b class="goldtext">${fa(u.points)} ★</b></div>`).join('')||'هنوز عضوی ثبت نشده است.';
 }
 function renderProfile(){
  if(!current)return;
- let u=getUser(current);if(!u)return;
- $('profileName').value=current;
- $('myPoints').textContent=fa(u.points);
- $('myDone').textContent=fa(u.done);
+ let u=user(current);if(!u)return;
+ $('profileName').value=current;$('myPoints').textContent=fa(u.points);
+ $('myDone').textContent=fa(u.done);$('myLevel').textContent=fa(u.level);
+ $('myBadges').innerHTML=u.badges.map(b=>`<div class="card">🏅 ${esc(b)}</div>`).join('')||'<p class="muted">هنوز نشانی دریافت نکردی.</p>';
+ $('myHistory').innerHTML=history.filter(h=>h.user===current).slice(0,15).map(h=>`<div class="line">${esc(h.text)} <span class="small">${esc(h.date)}</span></div>`).join('')||'<p class="muted">هنوز فعالیتی ثبت نشده.</p>';
 }
-function renderAdmin(){
- $('manageList').innerHTML=challenges.map(c=>`
- <div class="userline"><div><b>${escapeHTML(c.title)}</b><div class="muted">${escapeHTML(c.type)} | ${fa(c.points)} امتیاز</div></div>
- <div class="row">
- <button class="gold" onclick="toggleChallenge(${c.id})">${c.active?'غیرفعال':'فعال'}</button>
- <button class="danger" onclick="deleteChallenge(${c.id})">حذف</button>
- </div></div>`).join('')||'چالشی وجود ندارد.';
- $('answerList').innerHTML=answers.map(a=>{
- let c=challenges.find(x=>x.id===a.challenge);
- return `<div class="card" style="margin:10px 0">
- <b>${panda(a.user)}</b><p>${c?escapeHTML(c.title):'چالش حذف‌شده'}</p>
- <p>${escapeHTML(a.text)}</p><span class="muted">${escapeHTML(a.date)}</span>
- <p class="status">${a.status==='pending'?'در انتظار بررسی':a.status==='approved'?'تأیید شده':'رد شده'}</p>
- ${a.status==='pending'?`<button class="primary" onclick="approveAnswer(${a.id})">تأیید و امتیازدهی</button>
- <button class="danger" onclick="rejectAnswer(${a.id})">رد پاسخ</button>`:''}
- </div>`;
- }).join('')||'هنوز پاسخی ثبت نشده.';
- $('memberList').innerHTML=users.map(u=>`
- <div class="userline"><span>${panda(u.name)}</span>
- <span class="points">${fa(u.points)} ★</span></div>`).join('')||'هنوز عضوی وجود ندارد.';
+const shop=[
+ {id:'frame1',name:'قاب سبز نئونی',price:40,desc:'قاب درخشان پروفایل'},
+ {id:'frame2',name:'قاب طلایی',price:80,desc:'قاب ویژه طلایی'},
+ {id:'title1',name:'عنوان ستاره‌شناس',price:60,desc:'عنوان اختصاصی'},
+ {id:'effect1',name:'افکت کهکشانی',price:100,desc:'افکت ویژه پروفایل'},
+ {id:'theme1',name:'تم بنفش',price:70,desc:'تم جایگزین'}
+];
+function buy(id){
+ let u=user(current),item=shop.find(x=>x.id===id);
+ if(!u||!item)return;
+ if(u.bought.includes(id))return notify('این آیتم را قبلاً خریدی.');
+ if(u.points<item.price)return notify('ستاره کافی نداری.');
+ u.points-=item.price;u.bought.push(id);save();render();notify('خرید با موفقیت انجام شد!');
 }
-function approveAnswer(id){
- let a=answers.find(x=>x.id===id);if(!a||a.status!=='pending')return;
- let c=challenges.find(x=>x.id===a.challenge);
- let u=getUser(a.user);if(!u)return;
- a.status='approved';u.points+=c?c.points:0;u.done++;
- saveAll();toast('پاسخ تأیید شد و امتیاز ثبت شد!');renderAll();
+function renderShop(){
+ if(!current)return;
+ let u=user(current);$('shopBalance').textContent=fa(u.points);
+ $('shopItems').innerHTML=shop.map(x=>`<div class="card"><h3>✧ ${x.name}</h3><p>${x.desc}</p><b class="goldtext">${fa(x.price)} ★</b><p><button onclick="buy('${x.id}')" ${u.bought.includes(x.id)?'disabled':''}>${u.bought.includes(x.id)?'خریداری‌شده':'خرید آیتم'}</button></p></div>`).join('');
 }
-function rejectAnswer(id){
- let a=answers.find(x=>x.id===id);if(!a)return;
- a.status='rejected';saveAll();toast('پاسخ رد شد.');renderAll();
+function dailyReward(){
+ if(!loginUser())return;
+ let u=user(current),day=new Date().toDateString(),claimed=get('daily_'+current,'');
+ if(claimed===day)return notify('جایزه امروز را قبلاً گرفتی.');
+ u.points+=10;put('daily_'+current,day);addHistory('دریافت جایزه روزانه');save();render();notify('۱۰ ستاره جایزه گرفتی!');
 }
-function toggleChallenge(id){
- let c=challenges.find(x=>x.id===id);if(!c)return;
- c.active=!c.active;saveAll();renderAll();
+function openChest(){
+ if(!loginUser())return;
+ let u=user(current),day=new Date().toDateString(),key='chest_'+current;
+ if(get(key,'')===day)return notify('صندوق امروز را باز کردی.');
+ let reward=[5,10,15,20,30,50][Math.floor(Math.random()*6)];
+ u.points+=reward;put(key,day);addHistory('باز کردن صندوق و دریافت '+reward+' ستاره');save();render();
+ notify('تبریک! '+reward+' ستاره برنده شدی!');
 }
-function deleteChallenge(id){
- if(!confirm('این چالش حذف بشه؟'))return;
- challenges=challenges.filter(c=>c.id!==id);
- saveAll();renderAll();toast('چالش حذف شد.');
+function checkCode(){
+ if(!loginUser())return;
+ if(!code)return notify('هنوز رمزی تعیین نشده.');
+ if($('dailyCode').value.trim()!==code)return notify('رمز اشتباه است.');
+ let u=user(current);u.points+=15;addHistory('حل رمز روز');$('dailyCode').value='';
+ code='';save();render();notify('رمز درست بود! ۱۵ ستاره گرفتی.');
 }
-function adminLogin(){
- if($('adminName').value.trim()!=='mari_1')
-  return toast('نام کاربری مدیر درست نیست.');
- isAdmin=true;$('adminLogin').classList.add('hidden');
- $('adminPanel').classList.remove('hidden');
- toast('به اتاق فرمان خوش اومدی مدیر!');renderAll();
+function loginAdmin(){
+ if($('adminUser').value.trim()!=='mari_1')return notify('نام مدیر اشتباه است.');
+ admin=true;$('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');
+ render();notify('وارد اتاق فرمان شدی.');
 }
-function adminLogout(){
- isAdmin=false;$('adminPanel').classList.add('hidden');
- $('adminLogin').classList.remove('hidden');$('adminName').value='';
-}
+function logoutAdmin(){admin=false;$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden');}
 function adminTab(name,btn){
- ['create','manage','answers','members'].forEach(x=>$('tab-'+x).classList.add('hidden'));
+ ['create','manage','answers','members','events','settings'].forEach(x=>$('tab-'+x).classList.add('hidden'));
  $('tab-'+name).classList.remove('hidden');
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
  if(btn)btn.classList.add('active');
 }
-function renderAll(){
- renderChallenges();renderRanking();renderProfile();renderAdmin();
- $('homeChallenges').textContent=fa(challenges.length);
- $('homeUsers').textContent=fa(users.length);
- $('homePoints').textContent=fa(users.reduce((s,u)=>s+u.points,0));
+function createEvent(){
+ let title=$('eventTitle').value.trim(),desc=$('eventDesc').value.trim();
+ if(!title)return notify('عنوان رویداد را وارد کن.');
+ events.unshift({title,desc});save();render();notify('رویداد منتشر شد.');
+}
+function saveCode(){code=$('adminCode').value.trim();save();notify('رمز روز ذخیره شد.');}
+function saveSeason(){season=$('seasonTitle').value.trim()||season;save();render();notify('فصل ذخیره شد.');}
+function createPoll(){
+ let title=$('pollTitle').value.trim(),a=$('pollOption1').value.trim(),b=$('pollOption2').value.trim();
+ if(!title||!a||!b)return notify('همه فیلدهای نظرسنجی را پر کن.');
+ poll={title,options:[a,b]};votes=[];save();render();notify('نظرسنجی منتشر شد.');
+}
+function vote(i){
+ if(!loginUser())return;
+ if(votes.includes(current))return notify('قبلاً رأی دادی.');
+ votes.push(current);put('votes',votes);notify('رأی تو ثبت شد.');
+}
+function renderGames(){
+ $('seasonInfo').textContent=season;
+ if(poll){
+  $('pollQuestion').textContent=poll.title;
+  $('pollChoices').innerHTML=poll.options.map((x,i)=>`<button onclick="vote(${i})">${esc(x)}</button>`).join(' ');
+ }else{$('pollQuestion').textContent='هنوز نظرسنجی فعالی وجود ندارد.';$('pollChoices').innerHTML=''}
+}
+function renderAdmin(){
+ if(!admin)return;
+ $('manageList').innerHTML=challenges.map(c=>`<div class="line"><span>${esc(c.title)} — ${fa(c.points)} امتیاز</span><span><button onclick="toggle(${c.id})">${c.active?'غیرفعال‌کردن':'فعال‌کردن'}</button> <button class="red" onclick="removeChallenge(${c.id})">حذف</button></span></div>`).join('')||'چالشی نیست.';
+ $('answerList').innerHTML=answers.map(a=>{
+ let c=challenges.find(x=>x.id===a.challenge);
+ return `<div class="card" style="margin:10px 0"><b>${panda()} ${esc(a.user)}</b><p>${esc(c?.title||'چالش حذف‌شده')}</p><p>${esc(a.text)}</p><small>${esc(a.date)}</small><p>${a.status==='pending'?'در انتظار بررسی':a.status==='approved'?'تأییدشده':'ردشده'}</p>${a.status==='pending'?`<button class="primary" onclick="approve(${a.id})">تأیید و امتیازدهی</button> <button class="red" onclick="reject(${a.id})">رد پاسخ</button>`:''}</div>`;
+ }).join('')||'پاسخی ثبت نشده.';
+ $('memberList').innerHTML=users.map(u=>`<div class="line"><span>${panda()} ${esc(u.name)}</span><span>${fa(u.points)} ★ — سطح ${fa(u.level)}</span></div>`).join('')||'عضوی نیست.';
+ $('eventList').innerHTML=events.map(e=>`<div class="line"><b>${esc(e.title)}</b><span>${esc(e.desc)}</span></div>`).join('');
+}
+function renderFeatures(){
+ $('featureGrid').innerHTML=features.map(f=>`<div class="card"><h3>${f[0]} ${f[1]}</h3><p>${f[2]}</p><span class="small">قابل توسعه در نسخه آنلاین</span></div>`).join('');
+}
+function render(){
+ renderChallenges();renderRanking();renderProfile();renderShop();renderGames();renderAdmin();renderFeatures();
+ $('totalC').textContent=fa(challenges.length);
+ $('totalU').textContent=fa(users.length);
+ $('totalP').textContent=fa(users.reduce((s,u)=>s+u.points,0));
+ $('totalA').textContent=fa(answers.filter(a=>a.status==='approved').length);
 }
 function makeStars(){
- for(let i=0;i<45;i++){
-  let s=document.createElement('span');s.className='pixel-star';
-  s.textContent=['✦','✧','⋆','★'][Math.floor(Math.random()*4)];
+ for(let i=0;i<55;i++){
+  let s=document.createElement('span');s.className='star';
+  s.textContent=['✦','⋆','✧','·'][Math.floor(Math.random()*4)];
   s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*4+'s';
-  $('stars').appendChild(s);
+  s.style.fontSize=(8+Math.random()*13)+'px';
+  s.style.animationDelay=Math.random()*4+'s';$('space').appendChild(s);
  }
 }
-makeStars();renderAll();
+makeStars();render();
 </script>
 </body>
 </html>
